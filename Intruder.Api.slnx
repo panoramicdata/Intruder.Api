@@ -1,0 +1,5 @@
+<Solution>
+	<Project Path="Intruder.Api/Intruder.Api.csproj" />
+	<Project Path="Intruder.Api.Test/Intruder.Api.Test.csproj" />
+	<Project Path="Intruder.Api.IntegrationTest/Intruder.Api.IntegrationTest.csproj" />
+</Solution>

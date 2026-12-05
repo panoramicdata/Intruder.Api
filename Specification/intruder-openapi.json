@@ -1,0 +1,6224 @@
+{
+	"openapi": "3.1.1",
+	"info": {
+		"title": "Intruder API",
+		"version": "v1",
+		"description": "Manage targets, run scans and retrieve issues from Intruder, a single platform for AI pentesting, attack surface monitoring, cloud security and vulnerability management.",
+		"termsOfService": "https://www.intruder.io/legal/terms",
+		"contact": {
+			"email": "contact@intruder.io"
+		}
+	},
+	"paths": {
+		"/v1/ai-pentests/": {
+			"get": {
+				"operationId": "ai_pentests_list",
+				"description": "Lists your AI pentests, newest first.",
+				"summary": "Lists AI pentests",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedAiPentestList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/ai-pentests/{id}/": {
+			"get": {
+				"operationId": "ai_pentests_retrieve",
+				"description": "Retrieves an AI pentest.",
+				"summary": "Retrieves an AI pentest",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"example": "aip_8Fk2LmQ9xR4tBn7W"
+						},
+						"description": "ID of the AI pentest to retrieve",
+						"required": true
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AiPentest"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/ai-pentests/{ai_pentest_id}/findings/": {
+			"get": {
+				"operationId": "ai_pentests_findings_list",
+				"description": "Lists the findings of an AI pentest, most severe first.",
+				"summary": "Lists AI pentest findings",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "ai_pentest_id",
+						"schema": {
+							"type": "string",
+							"example": "aip_8Fk2LmQ9xR4tBn7W"
+						},
+						"description": "ID of the AI pentest",
+						"required": true
+					},
+					{
+						"in": "query",
+						"name": "statuses",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"enum": [
+									"open",
+									"fixed"
+								]
+							}
+						},
+						"description": "Finding statuses to filter by, separated by commas. Defaults to `open`.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "run_id",
+						"schema": {
+							"type": "string",
+							"minLength": 1,
+							"example": "aipr_4Tq9WmZ2hK7cXn3R"
+						},
+						"description": "ID of a run. Only returns findings from that run, including ones an earlier run found first."
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedAiPentestFindingList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/ai-pentests/{ai_pentest_id}/release-tests/": {
+			"post": {
+				"operationId": "ai_pentests_release_tests_create",
+				"description": "Starts a release test of an AI pentest, using its existing configuration.",
+				"summary": "Starts an AI pentest release test",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "ai_pentest_id",
+						"schema": {
+							"type": "string",
+							"example": "aip_8Fk2LmQ9xR4tBn7W"
+						},
+						"description": "ID of the AI pentest",
+						"required": true
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AiPentestRun"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "Continuous pentesting isn't enabled for the account."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "A test is already running, or the full test has no results or recorded commits to release test against."
+					}
+				}
+			}
+		},
+		"/v1/ai-pentests/{ai_pentest_id}/retests/": {
+			"post": {
+				"operationId": "ai_pentests_retests_create",
+				"description": "Retests open findings of an AI pentest, using its existing configuration.",
+				"summary": "Starts an AI pentest retest",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "ai_pentest_id",
+						"schema": {
+							"type": "string",
+							"example": "aip_8Fk2LmQ9xR4tBn7W"
+						},
+						"description": "ID of the AI pentest",
+						"required": true
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AiPentestRetestRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AiPentestRun"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "Retesting isn't enabled for the account."
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "A test is already running."
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "None of the given findings can be retested."
+					}
+				}
+			}
+		},
+		"/v1/ai-pentests/{ai_pentest_id}/runs/": {
+			"get": {
+				"operationId": "ai_pentests_runs_list",
+				"description": "Lists the runs of an AI pentest (its full test, retests and release tests), newest first.",
+				"summary": "Lists AI pentest runs",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "ai_pentest_id",
+						"schema": {
+							"type": "string",
+							"example": "aip_8Fk2LmQ9xR4tBn7W"
+						},
+						"description": "ID of the AI pentest",
+						"required": true
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedAiPentestRunList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/ai-pentests/{ai_pentest_id}/runs/{id}/": {
+			"get": {
+				"operationId": "ai_pentests_runs_retrieve",
+				"description": "Retrieves a run of an AI pentest.",
+				"summary": "Retrieves an AI pentest run",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "ai_pentest_id",
+						"schema": {
+							"type": "string",
+							"example": "aip_8Fk2LmQ9xR4tBn7W"
+						},
+						"description": "ID of the AI pentest",
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"example": "aipr_4Tq9WmZ2hK7cXn3R"
+						},
+						"description": "ID of the run to retrieve",
+						"required": true
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AiPentestRun"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/ai-pentests/{ai_pentest_id}/runs/{id}/cancel/": {
+			"post": {
+				"operationId": "ai_pentests_runs_cancel_create",
+				"description": "Cancels an in-progress run of an AI pentest. Retests and release tests are cancelled straight away. A full test is `cancellation_pending` until it has stopped.",
+				"summary": "Cancels an AI pentest run",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "ai_pentest_id",
+						"schema": {
+							"type": "string",
+							"example": "aip_8Fk2LmQ9xR4tBn7W"
+						},
+						"description": "ID of the AI pentest",
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"example": "aipr_4Tq9WmZ2hK7cXn3R"
+						},
+						"description": "ID of the run to cancel",
+						"required": true
+					}
+				],
+				"tags": [
+					"AI Pentests"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AiPentestRun"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "The run has finished or is already being cancelled."
+					},
+					"503": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "The run couldn't be cancelled. Try again later."
+					}
+				}
+			}
+		},
+		"/v1/attack-surface/services/": {
+			"get": {
+				"operationId": "attack_surface_services_list",
+				"description": "Lists the network services (open ports) detected on your external targets, ordered by target address, port and protocol. Services are limited to the ports included in your plan. Use `/v1/targets/` for target details such as address, IP address and hostnames.",
+				"summary": "Lists network services",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "query",
+						"name": "names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Service names to filter by (exact match, e.g. `https`, `ssh`), separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "ports",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "integer"
+							}
+						},
+						"description": "Ports to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "protocols",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"enum": [
+									"tcp",
+									"udp"
+								]
+							}
+						},
+						"description": "Protocols to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "search",
+						"schema": {
+							"type": "string"
+						},
+						"description": "Case-insensitive search across service name and product."
+					},
+					{
+						"in": "query",
+						"name": "ssl_cert_expiry_after",
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						},
+						"description": "Show only services whose TLS/SSL certificate expires at or after this timestamp. Use ISO 8601 format (e.g., 2024-01-15T10:30:00Z)."
+					},
+					{
+						"in": "query",
+						"name": "ssl_cert_expiry_before",
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						},
+						"description": "Show only services whose TLS/SSL certificate expires at or before this timestamp. Use ISO 8601 format (e.g., 2024-01-15T10:30:00Z)."
+					},
+					{
+						"in": "query",
+						"name": "tag_names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tag names to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "target_ids",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "integer"
+							}
+						},
+						"description": "Target IDs to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					}
+				],
+				"tags": [
+					"Attack Surface"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedNetworkServiceList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/health/": {
+			"get": {
+				"operationId": "health_list",
+				"description": "Checks the API is running normally. Returns the user's email if authenticated.",
+				"summary": "Health endpoint",
+				"tags": [
+					"Health"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Health"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/issues/": {
+			"get": {
+				"operationId": "issues_list",
+				"description": "Lists current issues",
+				"summary": "Lists issues",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "exclude_deleted_targets",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Set to `true` to exclude issues found only on deleted targets (i.e. issues with at least one occurrence on a non-deleted target are shown). Defaults to `false`."
+					},
+					{
+						"in": "query",
+						"name": "issue_ids",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "integer"
+							}
+						},
+						"description": "Issue IDs to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "query",
+						"name": "severity",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"critical",
+								"high",
+								"low",
+								"medium"
+							]
+						},
+						"description": "Severity to filter by. The choices are `low`, `medium`, `high` and `critical`.\n\n* `low` - LOW\n* `medium` - MEDIUM\n* `high` - HIGH\n* `critical` - CRITICAL"
+					},
+					{
+						"in": "query",
+						"name": "since",
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						},
+						"description": "Show only issues that have new occurrences since this timestamp. Use ISO 8601 format (e.g., 2024-01-15T10:30:00Z)."
+					},
+					{
+						"in": "query",
+						"name": "snoozed",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Set to `true` to show snoozed issues. Set to `false` to show issues that are not snoozed."
+					},
+					{
+						"in": "query",
+						"name": "tag_names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tag names to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "target_addresses",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Target addresses to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "exploit_likelihood",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"known",
+								"likely",
+								"rare",
+								"unknown",
+								"unlikely",
+								"very_likely"
+							]
+						},
+						"description": "Exploit likelihood to filter by. The choices are `known`, `very_likely`, `likely`, `unlikely`, `rare` and `unknown`. `unknown` matches issues with no EPSS score, whose `exploit_likelihood` is returned as `null`.\n\n* `rare` - RARE\n* `unlikely` - UNLIKELY\n* `likely` - LIKELY\n* `very_likely` - VERY_LIKELY\n* `known` - KNOWN\n* `unknown` - UNKNOWN"
+					},
+					{
+						"in": "query",
+						"name": "vulnerability_categories",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Vulnerability category names to filter by, separated by commas, e.g. `Attack Surface Reduction`.",
+						"explode": false,
+						"style": "form"
+					}
+				],
+				"tags": [
+					"Issues"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedIssueList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/issues/{issue_id}/occurrences/": {
+			"get": {
+				"operationId": "issues_occurrences_list",
+				"description": "Lists occurrences for an issue",
+				"summary": "Lists occurrences for issue",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "exclude_deleted_targets",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Set to `true` to exclude occurrences on deleted targets. Defaults to `false`."
+					},
+					{
+						"in": "path",
+						"name": "issue_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Issue ID to retrieve",
+						"required": true
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "query",
+						"name": "since",
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						},
+						"description": "Show only occurrences first seen since this timestamp. Use ISO 8601 format (e.g., 2024-01-15T10:30:00Z)."
+					},
+					{
+						"in": "query",
+						"name": "snoozed",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Set to `true` to show snoozed occurrences. Set to `false` to show occurrences that are not snoozed."
+					},
+					{
+						"in": "query",
+						"name": "snoozed_only",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Deprecated; use `snoozed` instead.",
+						"deprecated": true
+					},
+					{
+						"in": "query",
+						"name": "tag_names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tag names to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "target_addresses",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Target addresses to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					}
+				],
+				"tags": [
+					"Issues"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedOccurrenceList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/issues/{issue_id}/occurrences/{id}/snooze/": {
+			"post": {
+				"operationId": "issues_occurrences_snooze_create",
+				"description": "Snooze specific occurrence.",
+				"summary": "Snooze specific occurrence.",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"pattern": "^[0-9]+$"
+						},
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "issue_id",
+						"schema": {
+							"type": "string",
+							"pattern": "^[0-9]+$"
+						},
+						"required": true
+					}
+				],
+				"tags": [
+					"Issues"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/SnoozeOccurrenceRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"example": {
+										"message": "Occurrence was snoozed."
+									}
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/issues/{issue_id}/occurrences/{occurrence_id}/scanner_output/": {
+			"get": {
+				"operationId": "issues_occurrences_scanner_output_list",
+				"description": "Lists scanner output for an occurrence of an issue",
+				"summary": "Lists scanner output for an occurrence of an issue",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "issue_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Issue ID to retrieve",
+						"required": true
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"in": "path",
+						"name": "occurrence_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Occurrence ID to retrieve",
+						"required": true
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"Issues"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedScannerOutputList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/issues/{issue_id}/occurrences/{occurrence_id}/comments/": {
+			"get": {
+				"operationId": "issues_occurrences_comments_list",
+				"description": "Lists comments on an occurrence, newest first.",
+				"summary": "List comments for an occurrence",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "issue_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Issue ID",
+						"required": true
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"in": "path",
+						"name": "occurrence_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Occurrence ID",
+						"required": true
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"Issues"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedCommentList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"post": {
+				"operationId": "issues_occurrences_comments_create",
+				"description": "Adds a comment to an occurrence.",
+				"summary": "Add a comment to an occurrence",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "issue_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Issue ID",
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "occurrence_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Occurrence ID",
+						"required": true
+					}
+				],
+				"tags": [
+					"Issues"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/CreateCommentRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Comment"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/issues/{issue_id}/targets/": {
+			"get": {
+				"operationId": "issues_targets_list",
+				"description": "Lists the targets affected by an issue",
+				"summary": "Lists targets for issue",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "issue_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Issue ID to retrieve",
+						"required": true
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"Issues"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedIssueTargetList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/licenses/": {
+			"get": {
+				"operationId": "licenses_list",
+				"description": "Lists infrastructure and application licenses",
+				"summary": "Lists infrastructure and application licenses",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"Licenses"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedLicensesList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/occurrences/fixed/": {
+			"get": {
+				"operationId": "occurrences_fixed_list",
+				"description": "Lists fixed occurrences. Fixed occurrences are vulnerabilities that have been resolved.",
+				"summary": "Lists fixed occurrences",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "exclude_deleted_targets",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Set to `true` to exclude occurrences on deleted targets. Defaults to `false`."
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "query",
+						"name": "remediated_after",
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						},
+						"description": "Show only occurrences fixed after this timestamp. Use ISO 8601 format (e.g., 2024-01-15T10:30:00Z)."
+					},
+					{
+						"in": "query",
+						"name": "remediated_before",
+						"schema": {
+							"type": "string",
+							"format": "date-time"
+						},
+						"description": "Show only occurrences fixed before this timestamp. Use ISO 8601 format (e.g., 2024-01-15T10:30:00Z)."
+					},
+					{
+						"in": "query",
+						"name": "severity",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"critical",
+								"high",
+								"low",
+								"medium"
+							]
+						},
+						"description": "Severity to filter by. The choices are `low`, `medium`, `high` and `critical`.\n\n* `low` - LOW\n* `medium` - MEDIUM\n* `high` - HIGH\n* `critical` - CRITICAL"
+					},
+					{
+						"in": "query",
+						"name": "tag_names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tag names to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "target_addresses",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Target addresses to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					}
+				],
+				"tags": [
+					"Occurrences"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedFixedOccurrenceList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/scans/": {
+			"get": {
+				"operationId": "scans_list",
+				"description": "Lists current scans",
+				"summary": "Lists current scans",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "query",
+						"name": "scan_type",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"advisory",
+								"assessment_schedule",
+								"cloud_security",
+								"cloudbot_new_target",
+								"container_image",
+								"new_service",
+								"rapid_remediation"
+							]
+						},
+						"description": "* `assessment_schedule` - ASSESSMENT_SCHEDULE\n* `new_service` - NEW_SERVICE\n* `cloudbot_new_target` - CLOUDBOT_NEW_TARGET\n* `rapid_remediation` - RAPID_REMEDIATION\n* `advisory` - ADVISORY\n* `cloud_security` - CLOUD_SECURITY\n* `container_image` - CONTAINER_IMAGE"
+					},
+					{
+						"in": "query",
+						"name": "schedule_period",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"daily",
+								"monthly",
+								"one_off",
+								"quarterly",
+								"weekly"
+							]
+						},
+						"description": "* `monthly` - MONTHLY\n* `daily` - DAILY\n* `one_off` - ONE_OFF\n* `weekly` - WEEKLY\n* `quarterly` - QUARTERLY"
+					},
+					{
+						"in": "query",
+						"name": "status",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"0",
+								"8",
+								"analysing_results",
+								"cancelled",
+								"cancelled_no_active_targets",
+								"cancelled_no_valid_targets",
+								"completed",
+								"in_progress"
+							]
+						},
+						"description": "Status to filter by. Valid choices are `in_progress`, `completed`, `cancelled`, `cancelled_no_active_targets` and `analysing_results`. Deprecated aliases: `0` (`completed`) and `8` (`cancelled`).\n\n* `in_progress` - IN_PROGRESS\n* `completed` - COMPLETED\n* `cancelled` - CANCELLED\n* `cancelled_no_active_targets` - CANCELLED_NO_ACTIVE_TARGETS\n* `cancelled_no_valid_targets` - CANCELLED_NO_VALID_TARGETS\n* `analysing_results` - ANALYSING_RESULTS\n* `0` - COMPLETED\n* `8` - CANCELLED"
+					},
+					{
+						"in": "query",
+						"name": "tag_names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tag names to filter by, separated by commas. Returns scans that ran against at least one target carrying any of these tags.",
+						"explode": false,
+						"style": "form"
+					}
+				],
+				"tags": [
+					"Scans"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedScanList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"post": {
+				"operationId": "scans_create",
+				"description": "Starts a scan. Optionally specify one or more target addresses and/or tags names in the request body. If no request body is provided, this starts a scan on all targets. You can have a maximum of 500 scans in progress at once.",
+				"summary": "Starts a scan",
+				"tags": [
+					"Scans"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AssessmentCreateRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Scan"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"422": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/scans/{id}/": {
+			"get": {
+				"operationId": "scans_retrieve",
+				"description": "Retrieves scan details",
+				"summary": "Retrieves scan details",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Scan ID to retrieve",
+						"required": true
+					}
+				],
+				"tags": [
+					"Scans"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Scan"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/scans/{id}/cancel/": {
+			"post": {
+				"operationId": "scans_cancel_create",
+				"description": "Cancels a scan",
+				"summary": "Cancels a scan",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Scan ID to cancel",
+						"required": true
+					}
+				],
+				"tags": [
+					"Scans"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "string",
+									"example": "Scan was cancelled"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/scans/schedules/": {
+			"get": {
+				"operationId": "scans_schedules_list",
+				"description": "Lists scans schedules",
+				"summary": "Lists scans schedules",
+				"tags": [
+					"Scans"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/AssessmentScheduleListResponse"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				},
+				"parameters": [
+					{
+						"in": "query",
+						"name": "scan_all_targets",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Filter to schedules that scan every target. These are never returned by tag_names, since they are not scoped to any specific tag."
+					},
+					{
+						"in": "query",
+						"name": "tag_names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tag names to filter by, separated by commas. Returns schedules set to scan any of these tags, or that explicitly include a target carrying any of them. Schedules that scan all targets are never returned.",
+						"explode": false,
+						"style": "form"
+					}
+				]
+			},
+			"post": {
+				"operationId": "scans_schedules_create",
+				"description": "Creates a scan schedule",
+				"summary": "Creates a scan schedule",
+				"tags": [
+					"Scans"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/AssessmentSchedulesCreateUpdateRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"id": {
+											"type": "integer"
+										},
+										"notice": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"id",
+										"notice"
+									],
+									"example": {
+										"id": 12345,
+										"notice": "Scan scheduled"
+									}
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/scans/schedules/{id}/": {
+			"patch": {
+				"operationId": "scans_schedules_partial_update",
+				"description": "Updates a scan schedule",
+				"summary": "Updates a scan schedule",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Scan schedule ID to update",
+						"required": true
+					}
+				],
+				"tags": [
+					"Scans"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PatchedAssessmentSchedulesCreateUpdateRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"notice": {
+											"type": "string"
+										}
+									},
+									"required": [
+										"notice"
+									],
+									"example": {
+										"notice": "Scan was updated."
+									}
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"delete": {
+				"operationId": "scans_schedules_destroy",
+				"description": "Deletes a scan schedule",
+				"summary": "Deletes a scan schedule",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Scan schedule ID to delete",
+						"required": true
+					}
+				],
+				"tags": [
+					"Scans"
+				],
+				"responses": {
+					"204": {
+						"description": "No response body"
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/tags/": {
+			"get": {
+				"operationId": "tags_list",
+				"description": "Lists tags",
+				"summary": "Lists tags",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					}
+				],
+				"tags": [
+					"Tags"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedTagsList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/": {
+			"get": {
+				"operationId": "targets_list",
+				"description": "Lists targets",
+				"summary": "Lists targets",
+				"parameters": [
+					{
+						"in": "query",
+						"name": "address",
+						"schema": {
+							"type": "string"
+						},
+						"description": "Target address to filter by (matches address or display address)."
+					},
+					{
+						"in": "query",
+						"name": "last_scanned_after",
+						"schema": {
+							"type": "string",
+							"format": "date"
+						},
+						"description": "Filter targets by last scanned date."
+					},
+					{
+						"in": "query",
+						"name": "last_scanned_before",
+						"schema": {
+							"type": "string",
+							"format": "date"
+						},
+						"description": "Filter targets by last scanned date."
+					},
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "query",
+						"name": "ordering",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string",
+								"enum": [
+									"-last_scanned",
+									"last_scanned"
+								]
+							}
+						},
+						"description": "Order targets by last scanned date. Prefix with `-` to reverse. Unscanned targets are listed first when ascending and last when descending.\n\n* `last_scanned` - Last scanned\n* `-last_scanned` - Last scanned (descending)",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "tag_names",
+						"schema": {
+							"type": "array",
+							"items": {
+								"type": "string"
+							}
+						},
+						"description": "Tag names to filter by, separated by commas.",
+						"explode": false,
+						"style": "form"
+					},
+					{
+						"in": "query",
+						"name": "target_status",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"agent_uninstalled",
+								"license_exceeded",
+								"live",
+								"unresponsive",
+								"unscanned"
+							]
+						},
+						"description": "* `live` - LIVE\n* `license_exceeded` - LICENSE_EXCEEDED\n* `unscanned` - UNSCANNED\n* `unresponsive` - UNRESPONSIVE\n* `agent_uninstalled` - AGENT_UNINSTALLED"
+					},
+					{
+						"in": "query",
+						"name": "target_type",
+						"schema": {
+							"type": "string",
+							"enum": [
+								"cloud",
+								"container_image",
+								"external",
+								"internal"
+							]
+						},
+						"description": "* `external` - EXTERNAL\n* `internal` - INTERNAL\n* `cloud` - CLOUD\n* `container_image` - CONTAINER_IMAGE"
+					},
+					{
+						"in": "query",
+						"name": "waf_interference",
+						"schema": {
+							"type": "boolean"
+						},
+						"description": "Filter targets by whether WAF interference has been detected."
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedTargetList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"post": {
+				"operationId": "targets_create",
+				"description": "Adds a target",
+				"summary": "Adds a target",
+				"tags": [
+					"Targets"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/TargetCreateRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Target"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/{id}/": {
+			"delete": {
+				"operationId": "targets_destroy",
+				"description": "Deletes a target",
+				"summary": "Deletes a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"pattern": "^[0-9]+$"
+						},
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"responses": {
+					"204": {
+						"description": "No response body"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"403": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"409": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/{target_id}/api_schemas/": {
+			"get": {
+				"operationId": "targets_api_schemas_list",
+				"description": "Lists API schemas for a target",
+				"summary": "Lists API schemas for a target",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID for API schemas to retrieve",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedAPISchemasList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"post": {
+				"operationId": "targets_api_schemas_create",
+				"description": "Adds an API schema to a target",
+				"summary": "Adds an API schema to a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID for API schemas to destroy",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"requestBody": {
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"$ref": "#/components/schemas/APISchemasRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APISchemas"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/{target_id}/api_schemas/{id}/": {
+			"patch": {
+				"operationId": "targets_api_schemas_partial_update",
+				"description": "Updates an API schema on a target",
+				"summary": "Updates an API schema on a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"pattern": "^[0-9]+$"
+						},
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID for API schemas to destroy",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"requestBody": {
+					"content": {
+						"multipart/form-data": {
+							"schema": {
+								"$ref": "#/components/schemas/PatchedAPISchemasRequest"
+							}
+						},
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PatchedAPISchemasRequest"
+							}
+						}
+					}
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/APISchemas"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"delete": {
+				"operationId": "targets_api_schemas_destroy",
+				"description": "Deletes an API schemas from a target",
+				"summary": "Deletes an API schemas from a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"pattern": "^[0-9]+$"
+						},
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID for API schemas to destroy",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"responses": {
+					"200": {
+						"description": "No response body"
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/{target_id}/authentications/": {
+			"get": {
+				"operationId": "targets_authentications_list",
+				"description": "Lists authentications for a target",
+				"summary": "Lists authentications for a target",
+				"parameters": [
+					{
+						"$ref": "#/components/parameters/Limit"
+					},
+					{
+						"$ref": "#/components/parameters/Offset"
+					},
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID for authentications to retrieve",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/PaginatedTargetAuthenticationsList"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"post": {
+				"operationId": "targets_authentications_create",
+				"description": "Adds an authentication to a target",
+				"summary": "Adds an authentication to a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID to add the authentication to",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/TargetAuthenticationsRequest"
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"$ref": "#/components/schemas/TargetAuthenticationsRequest"
+							},
+							"encoding": {
+								"additional_parameters": {
+									"style": "form",
+									"explode": true
+								},
+								"headers": {
+									"style": "form",
+									"explode": true
+								},
+								"cookies": {
+									"style": "form",
+									"explode": true
+								}
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/TargetAuthentications"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/{target_id}/authentications/{id}/": {
+			"patch": {
+				"operationId": "targets_authentications_partial_update",
+				"description": "Updates an authentication on a target",
+				"summary": "Updates an authentication on a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"pattern": "^[0-9]+$"
+						},
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID of the authentication",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/PatchedTargetAuthenticationsRequest"
+							}
+						},
+						"multipart/form-data": {
+							"schema": {
+								"$ref": "#/components/schemas/PatchedTargetAuthenticationsRequest"
+							},
+							"encoding": {
+								"additional_parameters": {
+									"style": "form",
+									"explode": true
+								},
+								"headers": {
+									"style": "form",
+									"explode": true
+								},
+								"cookies": {
+									"style": "form",
+									"explode": true
+								}
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/TargetAuthentications"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			},
+			"delete": {
+				"operationId": "targets_authentications_destroy",
+				"description": "Deletes an authentication from a target",
+				"summary": "Deletes an authentication from a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "id",
+						"schema": {
+							"type": "string",
+							"pattern": "^[0-9]+$"
+						},
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID of the authentication",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/TargetAuthentications"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/{target_id}/tags/": {
+			"post": {
+				"operationId": "targets_tags_create",
+				"description": "Creates a tag for a target",
+				"summary": "Creates a tag for a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID of the tag",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"requestBody": {
+					"content": {
+						"application/json": {
+							"schema": {
+								"$ref": "#/components/schemas/TagsRequest"
+							}
+						}
+					},
+					"required": true
+				},
+				"responses": {
+					"200": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/Tags"
+								}
+							}
+						},
+						"description": ""
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/{target_id}/tags/{name}/": {
+			"delete": {
+				"operationId": "targets_tags_destroy",
+				"description": "Deletes a tag from a target",
+				"summary": "Deletes a tag from a target",
+				"parameters": [
+					{
+						"in": "path",
+						"name": "name",
+						"schema": {
+							"type": [
+								"string",
+								"null"
+							]
+						},
+						"required": true
+					},
+					{
+						"in": "path",
+						"name": "target_id",
+						"schema": {
+							"type": "integer"
+						},
+						"description": "Target ID of the tag",
+						"required": true
+					}
+				],
+				"tags": [
+					"Targets"
+				],
+				"responses": {
+					"204": {
+						"description": "No response body"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"404": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		},
+		"/v1/targets/bulk/": {
+			"post": {
+				"operationId": "targets_bulk_create",
+				"description": "Bulk adds multiple targets. Supports CIDR ranges",
+				"summary": "Bulk adds targets",
+				"tags": [
+					"Targets"
+				],
+				"requestBody": {
+					"required": true,
+					"content": {
+						"application/json": {
+							"schema": {
+								"oneOf": [
+									{
+										"type": "object",
+										"required": [
+											"addresses"
+										],
+										"properties": {
+											"addresses": {
+												"description": "Addresses of targets to add.",
+												"type": "array",
+												"items": {
+													"type": "string"
+												}
+											}
+										}
+									},
+									{
+										"description": "Deprecated: send an object with an `addresses` array instead.",
+										"deprecated": true,
+										"type": "array",
+										"items": {
+											"required": [
+												"address"
+											],
+											"type": "object",
+											"properties": {
+												"address": {
+													"description": "Address of target to add.",
+													"type": "string"
+												}
+											}
+										}
+									}
+								]
+							}
+						}
+					}
+				},
+				"responses": {
+					"201": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "array",
+									"items": {
+										"$ref": "#/components/schemas/Target"
+									}
+								}
+							}
+						},
+						"description": ""
+					},
+					"202": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": "Targets are being added in the background"
+					},
+					"400": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"type": "object",
+									"properties": {
+										"non_field_errors": {
+											"oneOf": [
+												{
+													"type": "array",
+													"items": {
+														"type": "string"
+													}
+												},
+												{
+													"description": "Error messages mapped to the addresses they apply to.",
+													"type": "object",
+													"additionalProperties": {
+														"type": "array",
+														"items": {
+															"type": "string"
+														}
+													}
+												}
+											]
+										},
+										"addresses": {
+											"type": "array",
+											"items": {
+												"type": "string"
+											}
+										}
+									},
+									"minProperties": 1
+								}
+							}
+						},
+						"description": ""
+					},
+					"401": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ErrorDetail"
+								}
+							}
+						},
+						"description": ""
+					},
+					"500": {
+						"content": {
+							"application/json": {
+								"schema": {
+									"$ref": "#/components/schemas/ValidationError"
+								}
+							}
+						},
+						"description": ""
+					}
+				}
+			}
+		}
+	},
+	"components": {
+		"schemas": {
+			"ErrorDetail": {
+				"type": "object",
+				"properties": {
+					"detail": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"detail"
+				],
+				"additionalProperties": false
+			},
+			"AiPentest": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "aip_8Fk2LmQ9xR4tBn7W",
+						"readOnly": true
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"pending",
+							"started",
+							"completed",
+							"cancelled",
+							"aborted",
+							"cancellation_pending"
+						],
+						"description": "Status of the full pentest."
+					},
+					"url": {
+						"type": "string",
+						"description": "URL of the application being tested."
+					},
+					"application_name": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"environment": {
+						"type": [
+							"string",
+							"null"
+						],
+						"enum": [
+							"production",
+							"staging",
+							"development",
+							null
+						]
+					},
+					"created_at": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"completed_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time"
+					},
+					"canceled_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time"
+					},
+					"retest_status": {
+						"type": [
+							"string",
+							"null"
+						],
+						"enum": [
+							"in_progress",
+							"completed",
+							"failed",
+							"cancelled",
+							null
+						],
+						"description": "Status of the most recent retest. `in_progress` until its findings are available. `null` if no retest has run."
+					},
+					"release_test_status": {
+						"type": [
+							"string",
+							"null"
+						],
+						"enum": [
+							"in_progress",
+							"completed",
+							"failed",
+							"cancelled",
+							null
+						],
+						"description": "Status of the most recent release test. `in_progress` until its findings are available. `null` if no release test has run."
+					}
+				},
+				"required": [
+					"id",
+					"status",
+					"url",
+					"application_name",
+					"environment",
+					"created_at",
+					"completed_at",
+					"canceled_at",
+					"retest_status",
+					"release_test_status"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedAiPentestList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AiPentest"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"ValidationError": {
+				"type": "object",
+				"properties": {
+					"non_field_errors": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"minProperties": 1,
+				"additionalProperties": {
+					"type": "array",
+					"items": {
+						"type": "string"
+					}
+				}
+			},
+			"AiPentestFinding": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "aipf_1BL6UHLBf3RKKnA7",
+						"readOnly": true
+					},
+					"title": {
+						"type": "string"
+					},
+					"severity": {
+						"type": "string"
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"open",
+							"fixed"
+						]
+					},
+					"impact": {
+						"type": "string"
+					},
+					"likelihood": {
+						"type": "string"
+					},
+					"overview": {
+						"type": "string"
+					},
+					"evidence": {
+						"type": "string"
+					},
+					"technical_details": {
+						"type": "string"
+					},
+					"remediation": {
+						"type": "string"
+					},
+					"retest_summary": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "Summary of the most recent retest of the finding."
+					},
+					"location": {
+						"type": [
+							"object",
+							"null"
+						],
+						"description": "Location of the finding in the source code, when known.",
+						"properties": {
+							"file": {
+								"type": [
+									"string",
+									"null"
+								]
+							},
+							"lines": {
+								"type": [
+									"array",
+									"null"
+								],
+								"items": {
+									"type": "string"
+								}
+							}
+						},
+						"required": [
+							"file",
+							"lines"
+						],
+						"additionalProperties": false
+					},
+					"first_seen_at": {
+						"type": "string",
+						"format": "date-time",
+						"description": "When the finding was first found."
+					},
+					"first_seen_in": {
+						"type": [
+							"string",
+							"null"
+						],
+						"example": "aipr_4Tq9WmZ2hK7cXn3R",
+						"description": "ID of the run that first found the finding."
+					}
+				},
+				"required": [
+					"id",
+					"title",
+					"severity",
+					"status",
+					"impact",
+					"likelihood",
+					"overview",
+					"evidence",
+					"technical_details",
+					"remediation",
+					"retest_summary",
+					"location",
+					"first_seen_at",
+					"first_seen_in"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedAiPentestFindingList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AiPentestFinding"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"AiPentestRun": {
+				"type": "object",
+				"required": [
+					"id",
+					"type",
+					"status",
+					"created_at",
+					"preflight_errors"
+				],
+				"properties": {
+					"id": {
+						"type": "string",
+						"example": "aipr_4Tq9WmZ2hK7cXn3R",
+						"readOnly": true
+					},
+					"type": {
+						"type": "string",
+						"enum": [
+							"full_test",
+							"retest",
+							"release_test"
+						]
+					},
+					"status": {
+						"type": "string",
+						"enum": [
+							"in_progress",
+							"cancellation_pending",
+							"completed",
+							"failed",
+							"cancelled"
+						],
+						"description": "`in_progress` until the run's findings are available. A cancelled full test is `cancellation_pending` until it has stopped."
+					},
+					"created_at": {
+						"type": "string",
+						"format": "date-time",
+						"description": "When the run started. A restarted full test keeps the time of its first attempt."
+					},
+					"preflight_errors": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AiPentestPreflightError"
+						},
+						"description": "Why the run failed. Errors can appear a few seconds after `status` becomes `failed`, so fetch the run again if it's empty. If it's still empty after a minute, there won't be any."
+					}
+				},
+				"additionalProperties": false
+			},
+			"AiPentestPreflightError": {
+				"type": "object",
+				"required": [
+					"code",
+					"detail"
+				],
+				"properties": {
+					"code": {
+						"type": "string",
+						"enum": [
+							"git_clone_failed",
+							"unresolved_git_repos",
+							"target_unreachable",
+							"invalid_credentials",
+							"bot_protection",
+							"unknown_preflight_failed"
+						],
+						"description": "What failed:\n\n* `git_clone_failed`: a repository couldn't be cloned. See `detail.repo`.\n* `unresolved_git_repos`: repositories couldn't be found. See `detail.git_urls`.\n* `target_unreachable`: the application couldn't be reached. See `detail.url`.\n* `invalid_credentials`: a credential couldn't log in, with one entry for each credential. See `detail.reason`.\n* `bot_protection`: bot protection blocked the pentest. See `detail.vendor`, `detail.kind` and `detail.status`.\n* `unknown_preflight_failed`: the cause is unknown."
+					},
+					"detail": {
+						"type": "object",
+						"description": "What it failed on. The fields depend on `code`.",
+						"properties": {
+							"repo": {
+								"type": "string",
+								"description": "Repository that couldn't be cloned."
+							},
+							"git_urls": {
+								"type": "array",
+								"items": {
+									"type": "string"
+								},
+								"description": "Repository URLs that couldn't be found."
+							},
+							"url": {
+								"type": "string",
+								"description": "URL that couldn't be reached."
+							},
+							"reason": {
+								"type": "string",
+								"enum": [
+									"authentication_failed"
+								],
+								"description": "Why the credential couldn't log in."
+							},
+							"vendor": {
+								"type": "string",
+								"description": "Bot protection product, or `unknown`."
+							},
+							"kind": {
+								"type": "string",
+								"enum": [
+									"form_challenge",
+									"edge_challenge",
+									"waf_block"
+								],
+								"description": "How the bot protection blocked the pentest."
+							},
+							"status": {
+								"type": [
+									"integer",
+									"null"
+								],
+								"description": "HTTP status of the blocked response."
+							}
+						},
+						"additionalProperties": false
+					}
+				},
+				"additionalProperties": false
+			},
+			"AiPentestRetestRequest": {
+				"type": "object",
+				"required": [
+					"finding_ids"
+				],
+				"properties": {
+					"finding_ids": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"example": "aipf_1BL6UHLBf3RKKnA7"
+						},
+						"minItems": 1,
+						"description": "IDs of the findings to retest. Findings that aren't open are skipped."
+					}
+				},
+				"additionalProperties": false
+			},
+			"PaginatedAiPentestRunList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AiPentestRun"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"NetworkService": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"target_id": {
+						"type": "integer",
+						"description": "ID of the target the service was detected on."
+					},
+					"port": {
+						"type": "integer"
+					},
+					"protocol": {
+						"type": "string",
+						"enum": [
+							"tcp",
+							"udp"
+						]
+					},
+					"name": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "Service name detected on the port (e.g. `https`)."
+					},
+					"product": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "Product detected on the port (e.g. `nginx`)."
+					},
+					"version": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "Product version detected on the port."
+					},
+					"extra_info": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "Extra information detected about the product on the port."
+					},
+					"http_title": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "Title of the web page served on the port."
+					},
+					"ssl_cert_expiry_date": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"description": "Expiry date of the TLS/SSL certificate served on the port."
+					},
+					"waf_provider": {
+						"type": [
+							"string",
+							"null"
+						],
+						"description": "The web application firewall provider detected in front of the port, `unknown provider` if one was detected but not identified, or null if none detected."
+					},
+					"first_observed_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"description": "Date and time the service was first observed."
+					},
+					"last_observed_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"description": "Date and time the service was last observed."
+					}
+				},
+				"required": [
+					"extra_info",
+					"first_observed_at",
+					"http_title",
+					"id",
+					"last_observed_at",
+					"name",
+					"port",
+					"product",
+					"protocol",
+					"ssl_cert_expiry_date",
+					"target_id",
+					"version",
+					"waf_provider"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedNetworkServiceList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/NetworkService"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"Health": {
+				"type": "object",
+				"properties": {
+					"status": {
+						"description": "API health status\n\n* `All is good!` - All is good!",
+						"$ref": "#/components/schemas/StatusEnum"
+					},
+					"authenticated_as": {
+						"type": "string",
+						"format": "email",
+						"description": "Authenticated user email"
+					}
+				},
+				"required": [
+					"status",
+					"authenticated_as"
+				],
+				"additionalProperties": false
+			},
+			"StatusEnum": {
+				"enum": [
+					"All is good!"
+				],
+				"type": "string",
+				"description": "* `All is good!` - All is good!"
+			},
+			"ExploitLikelihoodEnum": {
+				"type": "string",
+				"enum": [
+					"rare",
+					"unlikely",
+					"likely",
+					"very_likely",
+					"known",
+					"unknown"
+				]
+			},
+			"Issue": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"severity": {
+						"type": "string",
+						"readOnly": true
+					},
+					"title": {
+						"type": "string"
+					},
+					"description": {
+						"type": "string",
+						"readOnly": true
+					},
+					"remediation": {
+						"type": "string",
+						"readOnly": true
+					},
+					"occurrences": {
+						"type": "string",
+						"format": "uri",
+						"readOnly": true
+					},
+					"exploit_likelihood": {
+						"readOnly": true,
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/ExploitLikelihoodEnum"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"cvss_score": {
+						"type": "number",
+						"format": "float",
+						"readOnly": true
+					},
+					"first_seen_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"readOnly": true,
+						"description": "Date and time this issue was first found, i.e. the earliest `first_seen_at` across its occurrences. If the issue is fixed and later found again, this reflects when it was found again."
+					},
+					"vulnerability_category": {
+						"type": [
+							"string",
+							"null"
+						],
+						"readOnly": true,
+						"description": "Category of the underlying vulnerability, e.g. `Attack Surface Reduction`."
+					}
+				},
+				"required": [
+					"cvss_score",
+					"description",
+					"exploit_likelihood",
+					"first_seen_at",
+					"id",
+					"occurrences",
+					"remediation",
+					"severity",
+					"title",
+					"vulnerability_category"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedIssueList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/Issue"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"Occurrence": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"description": "ID of this occurrence instance in the current issue. This ID may change between scans if the same vulnerability is re-detected."
+					},
+					"target": {
+						"type": "string"
+					},
+					"display_address": {
+						"type": "string",
+						"readOnly": true,
+						"description": "Human-readable address (e.g. cloud account name)."
+					},
+					"port": {
+						"type": [
+							"integer",
+							"null"
+						],
+						"readOnly": true
+					},
+					"protocol": {
+						"type": "string"
+					},
+					"extra_info": {
+						"type": [
+							"object",
+							"null"
+						],
+						"additionalProperties": {
+							"type": "string"
+						}
+					},
+					"age": {
+						"type": "string",
+						"readOnly": true
+					},
+					"snoozed": {
+						"type": "boolean"
+					},
+					"snooze_reason": {
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/OccurrencesSnoozeReasonEnum"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"snooze_until": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date"
+					},
+					"snooze_details": {
+						"type": [
+							"string",
+							"null"
+						],
+						"readOnly": true,
+						"description": "Comment added when the occurrence was snoozed."
+					},
+					"exploit_likelihood": {
+						"readOnly": true,
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/ExploitLikelihoodEnum"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"cvss_score": {
+						"type": [
+							"number",
+							"null"
+						],
+						"format": "float",
+						"readOnly": true
+					},
+					"occurrence_id": {
+						"type": "integer",
+						"description": "Stable ID that persists across scans. Use this ID to track the same vulnerability instance across different scans."
+					},
+					"first_seen_at": {
+						"type": "string",
+						"format": "date-time",
+						"readOnly": true
+					},
+					"target_last_scanned_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"readOnly": true,
+						"description": "Date and time this target was last scanned."
+					},
+					"cves": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"readOnly": true
+					}
+				},
+				"required": [
+					"age",
+					"cves",
+					"cvss_score",
+					"display_address",
+					"exploit_likelihood",
+					"extra_info",
+					"first_seen_at",
+					"id",
+					"occurrence_id",
+					"port",
+					"protocol",
+					"snooze_details",
+					"snooze_reason",
+					"snooze_until",
+					"snoozed",
+					"target",
+					"target_last_scanned_at"
+				],
+				"additionalProperties": false
+			},
+			"OccurrencesSnoozeReasonEnum": {
+				"type": "string",
+				"enum": [
+					"ACCEPT_RISK",
+					"FALSE_POSITIVE",
+					"MITIGATING_CONTROLS"
+				],
+				"description": "* `ACCEPT_RISK` - Risk accepted for this specific occurrence\n* `FALSE_POSITIVE` - False positive - occurrence has been verified as not exploitable\n* `MITIGATING_CONTROLS` - Mitigating controls are in place for this occurrence"
+			},
+			"PaginatedOccurrenceList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/Occurrence"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"DurationTypeEnum": {
+				"enum": [
+					"forever",
+					"day",
+					"week",
+					"month"
+				],
+				"type": "string",
+				"description": "* `forever` - FOREVER\n* `day` - DAY\n* `week` - WEEK\n* `month` - MONTH"
+			},
+			"SnoozeOccurrenceRequest": {
+				"type": "object",
+				"properties": {
+					"details": {
+						"type": [
+							"string",
+							"null"
+						],
+						"minLength": 1
+					},
+					"duration": {
+						"type": [
+							"integer",
+							"null"
+						]
+					},
+					"duration_type": {
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/DurationTypeEnum"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"reason": {
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/OccurrencesSnoozeReasonEnum"
+							},
+							{
+								"type": "null"
+							}
+						]
+					}
+				},
+				"additionalProperties": false
+			},
+			"PluginDetail": {
+				"type": "object",
+				"properties": {
+					"cve": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					},
+					"cvss_base_score": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"cvss3_base_score": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"name": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"cve",
+					"cvss3_base_score",
+					"cvss_base_score",
+					"name"
+				],
+				"additionalProperties": false
+			},
+			"ScannerOutputList": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"plugin": {
+						"$ref": "#/components/schemas/PluginDetail"
+					},
+					"scanner_output": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						}
+					}
+				},
+				"required": [
+					"id",
+					"plugin",
+					"scanner_output"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedScannerOutputList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/ScannerOutputList"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"Comment": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"content": {
+						"type": "string",
+						"readOnly": true
+					},
+					"commenter_type": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/CommenterTypeEnum"
+					},
+					"user": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "email",
+						"readOnly": true
+					},
+					"created_at": {
+						"type": "string",
+						"format": "date-time",
+						"readOnly": true
+					},
+					"edited_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"readOnly": true
+					}
+				},
+				"required": [
+					"commenter_type",
+					"content",
+					"created_at",
+					"edited_at",
+					"id",
+					"user"
+				],
+				"additionalProperties": false
+			},
+			"CommenterTypeEnum": {
+				"enum": [
+					"user",
+					"greg_ai"
+				],
+				"type": "string",
+				"description": "* `user` - USER\n* `greg_ai` - GREG_AI"
+			},
+			"PaginatedCommentList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/Comment"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"CreateCommentRequest": {
+				"type": "object",
+				"properties": {
+					"content": {
+						"type": "string",
+						"minLength": 1,
+						"description": "Comment body as plaintext.",
+						"maxLength": 10000
+					}
+				},
+				"required": [
+					"content"
+				],
+				"additionalProperties": false
+			},
+			"IssueTarget": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"address": {
+						"type": "string"
+					},
+					"display_address": {
+						"type": "string",
+						"readOnly": true,
+						"description": "Human-readable address (e.g. cloud account name)."
+					},
+					"target_type": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/TargetTypeEnum"
+					}
+				},
+				"required": [
+					"address",
+					"display_address",
+					"id",
+					"target_type"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedIssueTargetList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/IssueTarget"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"TargetTypeEnum": {
+				"type": "string",
+				"enum": [
+					"external",
+					"internal",
+					"cloud",
+					"container_image"
+				]
+			},
+			"Licenses": {
+				"type": "object",
+				"properties": {
+					"total_infrastructure_licenses": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"available_infrastructure_licenses": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"consumed_infrastructure_licenses": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"total_application_licenses": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"available_application_licenses": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"consumed_application_licenses": {
+						"type": "integer",
+						"readOnly": true
+					}
+				},
+				"required": [
+					"available_application_licenses",
+					"available_infrastructure_licenses",
+					"consumed_application_licenses",
+					"consumed_infrastructure_licenses",
+					"total_application_licenses",
+					"total_infrastructure_licenses"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedLicensesList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/Licenses"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"FixedOccurrence": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"occurrence_id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"display_address": {
+						"type": "string",
+						"readOnly": true
+					},
+					"affected_host": {
+						"type": "string"
+					},
+					"affected_port": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"cvss_score": {
+						"type": "number",
+						"format": "float",
+						"readOnly": true
+					},
+					"description": {
+						"type": "string"
+					},
+					"due_date": {
+						"type": "string",
+						"format": "date",
+						"readOnly": true
+					},
+					"exploit_likelihood": {
+						"readOnly": true,
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/ExploitLikelihoodEnum"
+							},
+							{
+								"type": "null"
+							}
+						]
+					},
+					"extra_info": {
+						"type": [
+							"object",
+							"null"
+						],
+						"additionalProperties": {
+							"type": "string"
+						}
+					},
+					"first_seen_at": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"host_state": {
+						"type": "string",
+						"readOnly": true
+					},
+					"remediated_at": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"remediation": {
+						"type": "string"
+					},
+					"severity": {
+						"type": "string",
+						"readOnly": true
+					},
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"readOnly": true
+					},
+					"target_last_scanned_at": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"readOnly": true,
+						"description": "Date and time this target was last scanned."
+					},
+					"title": {
+						"type": "string"
+					}
+				},
+				"required": [
+					"affected_host",
+					"affected_port",
+					"cvss_score",
+					"description",
+					"display_address",
+					"due_date",
+					"exploit_likelihood",
+					"extra_info",
+					"first_seen_at",
+					"host_state",
+					"id",
+					"occurrence_id",
+					"remediated_at",
+					"remediation",
+					"severity",
+					"tags",
+					"target_last_scanned_at",
+					"title"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedFixedOccurrenceList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/FixedOccurrence"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"ScanList": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"name": {
+						"type": "string",
+						"readOnly": true,
+						"description": "Name of the scan."
+					},
+					"status": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/ScanStatusField"
+					},
+					"created_at": {
+						"type": "string",
+						"format": "date-time",
+						"readOnly": true
+					},
+					"scan_type": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/ScanTypeEnum"
+					},
+					"schedule_period": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/SchedulePeriodEnum"
+					}
+				},
+				"required": [
+					"created_at",
+					"id",
+					"name",
+					"scan_type",
+					"schedule_period",
+					"status"
+				],
+				"additionalProperties": false
+			},
+			"ScanStatusField": {
+				"type": "string",
+				"enum": [
+					"in_progress",
+					"completed",
+					"cancelled",
+					"cancelled_no_active_targets",
+					"cancelled_no_valid_targets",
+					"analysing_results"
+				]
+			},
+			"ScanTypeEnum": {
+				"enum": [
+					"assessment_schedule",
+					"new_service",
+					"cloudbot_new_target",
+					"rapid_remediation",
+					"advisory",
+					"cloud_security",
+					"container_image"
+				],
+				"type": "string",
+				"description": "* `assessment_schedule` - ASSESSMENT_SCHEDULE\n* `new_service` - NEW_SERVICE\n* `cloudbot_new_target` - CLOUDBOT_NEW_TARGET\n* `rapid_remediation` - RAPID_REMEDIATION\n* `advisory` - ADVISORY\n* `cloud_security` - CLOUD_SECURITY\n* `container_image` - CONTAINER_IMAGE"
+			},
+			"SchedulePeriodEnum": {
+				"type": "string",
+				"enum": [
+					"monthly",
+					"daily",
+					"one_off",
+					"weekly",
+					"quarterly"
+				]
+			},
+			"PaginatedScanList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/ScanList"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"AssessmentCreateRequest": {
+				"type": "object",
+				"properties": {
+					"target_addresses": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Target addresses to include in scan."
+					},
+					"name": {
+						"type": "string",
+						"description": "Optional name for the scan."
+					},
+					"tag_names": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Tag names to include in scan."
+					},
+					"throttled": {
+						"type": "boolean",
+						"default": false
+					},
+					"web_ports_only": {
+						"type": "boolean",
+						"default": false
+					}
+				},
+				"additionalProperties": false
+			},
+			"Scan": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"status": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/ScanStatusField"
+					},
+					"created_at": {
+						"type": "string",
+						"format": "date-time",
+						"readOnly": true
+					},
+					"name": {
+						"type": "string",
+						"readOnly": true,
+						"description": "Name of the scan."
+					},
+					"target_addresses": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Target addresses to include in scan."
+					},
+					"scan_type": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/ScanTypeEnum"
+					},
+					"throttled": {
+						"type": "boolean",
+						"default": false
+					},
+					"web_ports_only": {
+						"type": "boolean",
+						"default": false
+					},
+					"schedule_period": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/SchedulePeriodEnum"
+					},
+					"start_time": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"readOnly": true
+					},
+					"completed_time": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"readOnly": true
+					}
+				},
+				"required": [
+					"completed_time",
+					"created_at",
+					"id",
+					"name",
+					"scan_type",
+					"schedule_period",
+					"start_time",
+					"status"
+				],
+				"additionalProperties": false
+			},
+			"AssessmentScheduleList": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer"
+					},
+					"name": {
+						"type": "string"
+					},
+					"schedule_period": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/SchedulePeriodEnum"
+					},
+					"scan_all_targets": {
+						"type": "boolean"
+					},
+					"first_scan_time": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time"
+					},
+					"next_scan_date": {
+						"type": "string",
+						"format": "date-time"
+					},
+					"status": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/ScheduleStatusField"
+					},
+					"throttled": {
+						"type": "boolean"
+					},
+					"web_ports_only": {
+						"type": "boolean"
+					},
+					"latest_scan_id": {
+						"type": [
+							"integer",
+							"null"
+						]
+					},
+					"latest_scan_status": {
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/ScheduleLatestScanStatusField"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"readOnly": true
+					},
+					"last_scan_start_time": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time"
+					},
+					"last_scan_end_time": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time"
+					},
+					"targets": {
+						"type": "array",
+						"items": {
+							"type": "integer"
+						},
+						"readOnly": true
+					},
+					"target_tags": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"readOnly": true
+					},
+					"upload_to_drata": {
+						"type": "boolean"
+					},
+					"upload_to_vanta": {
+						"type": "boolean"
+					}
+				},
+				"required": [
+					"first_scan_time",
+					"id",
+					"last_scan_end_time",
+					"last_scan_start_time",
+					"latest_scan_id",
+					"latest_scan_status",
+					"name",
+					"next_scan_date",
+					"scan_all_targets",
+					"schedule_period",
+					"status",
+					"target_tags",
+					"targets",
+					"throttled",
+					"upload_to_drata",
+					"upload_to_vanta",
+					"web_ports_only"
+				],
+				"additionalProperties": false
+			},
+			"AssessmentScheduleListResponse": {
+				"type": "object",
+				"properties": {
+					"count": {
+						"type": "integer"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/AssessmentScheduleList"
+						}
+					}
+				},
+				"required": [
+					"count",
+					"results"
+				],
+				"additionalProperties": false
+			},
+			"ScheduleStatusField": {
+				"type": "string",
+				"enum": [
+					"in_progress",
+					"scheduled",
+					"complete",
+					"stopped"
+				]
+			},
+			"ScheduleLatestScanStatusField": {
+				"type": "string",
+				"enum": [
+					"in_progress",
+					"analysing_results",
+					"published",
+					"no_valid_targets",
+					"all_targets_missing_license"
+				]
+			},
+			"AssessmentSchedulesCreateUpdateRequest": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"first_scan_time": {
+						"type": "string",
+						"format": "date-time",
+						"example": "2026-02-23T03:00:00.000Z",
+						"description": "First scan time. Must be in the future and on the hour. Example: 2026-02-23T03:00:00.000Z not 2026-02-23T12:34:56.789Z"
+					},
+					"scan_frequency": {
+						"description": "Scan frequency. One of: monthly, daily, weekly, quarterly.\n\n* `monthly` - monthly\n* `daily` - daily\n* `weekly` - weekly\n* `quarterly` - quarterly",
+						"$ref": "#/components/schemas/ScanFrequencyEnum"
+					},
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Tag names to include in scan."
+					},
+					"targets": {
+						"type": "array",
+						"items": {
+							"type": "integer"
+						},
+						"description": "Target IDs to include in scan."
+					},
+					"throttled": {
+						"type": "boolean",
+						"default": false
+					},
+					"web_ports_only": {
+						"type": "boolean",
+						"default": false
+					},
+					"upload_to_drata": {
+						"type": "boolean",
+						"default": false
+					},
+					"upload_to_vanta": {
+						"type": "boolean",
+						"default": false
+					}
+				},
+				"required": [
+					"first_scan_time",
+					"name",
+					"scan_frequency"
+				],
+				"additionalProperties": false
+			},
+			"ScanFrequencyEnum": {
+				"enum": [
+					"monthly",
+					"daily",
+					"weekly",
+					"quarterly"
+				],
+				"type": "string",
+				"description": "* `monthly` - monthly\n* `daily` - daily\n* `weekly` - weekly\n* `quarterly` - quarterly"
+			},
+			"PatchedAssessmentSchedulesCreateUpdateRequest": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"first_scan_time": {
+						"type": "string",
+						"format": "date-time",
+						"example": "2026-02-23T03:00:00.000Z",
+						"description": "First scan time. Must be in the future and on the hour. Example: 2026-02-23T03:00:00.000Z not 2026-02-23T12:34:56.789Z"
+					},
+					"scan_frequency": {
+						"description": "Scan frequency. One of: monthly, daily, weekly, quarterly.\n\n* `monthly` - monthly\n* `daily` - daily\n* `weekly` - weekly\n* `quarterly` - quarterly",
+						"$ref": "#/components/schemas/ScanFrequencyEnum"
+					},
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"description": "Tag names to include in scan."
+					},
+					"targets": {
+						"type": "array",
+						"items": {
+							"type": "integer"
+						},
+						"description": "Target IDs to include in scan."
+					},
+					"throttled": {
+						"type": "boolean",
+						"default": false
+					},
+					"web_ports_only": {
+						"type": "boolean",
+						"default": false
+					},
+					"upload_to_drata": {
+						"type": "boolean",
+						"default": false
+					},
+					"upload_to_vanta": {
+						"type": "boolean",
+						"default": false
+					}
+				},
+				"additionalProperties": false
+			},
+			"PaginatedTagsList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/Tags"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"Tags": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"maxLength": 40
+					}
+				},
+				"required": [
+					"name"
+				],
+				"additionalProperties": false
+			},
+			"LicenseTypeEnum": {
+				"type": "string",
+				"enum": [
+					"infrastructure",
+					"application"
+				]
+			},
+			"PaginatedTargetList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/Target"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"Target": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"address": {
+						"type": "string"
+					},
+					"display_address": {
+						"type": "string",
+						"readOnly": true,
+						"description": "Human-readable address (e.g. cloud account name)."
+					},
+					"ip_address": {
+						"type": [
+							"string",
+							"null"
+						],
+						"readOnly": true,
+						"description": "IP address the target resolved to when last scanned."
+					},
+					"hostnames": {
+						"type": "array",
+						"items": {
+							"type": "string"
+						},
+						"readOnly": true,
+						"description": "Hostnames detected for the target when last scanned."
+					},
+					"has_api_schemas": {
+						"type": "boolean",
+						"readOnly": true
+					},
+					"has_authentications": {
+						"type": "boolean",
+						"readOnly": true
+					},
+					"last_scanned": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "date-time",
+						"readOnly": true,
+						"description": "Date and time this target was last scanned."
+					},
+					"license_type": {
+						"oneOf": [
+							{
+								"$ref": "#/components/schemas/LicenseTypeEnum"
+							},
+							{
+								"type": "null"
+							}
+						],
+						"readOnly": true
+					},
+					"waf_provider": {
+						"type": [
+							"string",
+							"null"
+						],
+						"readOnly": true,
+						"description": "The WAF provider detected on this target, or null if none detected."
+					},
+					"waf_interference": {
+						"type": [
+							"boolean",
+							"null"
+						],
+						"readOnly": true,
+						"description": "Whether a WAF is blocking scans on this target, or null if not applicable."
+					},
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": [
+								"string",
+								"null"
+							]
+						},
+						"readOnly": true
+					},
+					"target_status": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/TargetStatusEnum"
+					},
+					"target_type": {
+						"readOnly": true,
+						"$ref": "#/components/schemas/TargetTypeEnum"
+					}
+				},
+				"required": [
+					"address",
+					"display_address",
+					"has_api_schemas",
+					"has_authentications",
+					"hostnames",
+					"id",
+					"ip_address",
+					"last_scanned",
+					"license_type",
+					"tags",
+					"target_status",
+					"target_type",
+					"waf_interference",
+					"waf_provider"
+				],
+				"additionalProperties": false
+			},
+			"TargetStatusEnum": {
+				"type": "string",
+				"enum": [
+					"live",
+					"license_exceeded",
+					"unscanned",
+					"unresponsive",
+					"agent_uninstalled"
+				]
+			},
+			"TargetCreateRequest": {
+				"type": "object",
+				"properties": {
+					"address": {
+						"type": "string"
+					},
+					"tags": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 40
+						}
+					}
+				},
+				"required": [
+					"address"
+				],
+				"additionalProperties": false
+			},
+			"APISchemas": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"base_url": {
+						"type": "string",
+						"format": "uri"
+					},
+					"name": {
+						"type": "string"
+					},
+					"target_authentication_id": {
+						"type": "integer"
+					}
+				},
+				"required": [
+					"base_url",
+					"id",
+					"name"
+				],
+				"additionalProperties": false
+			},
+			"PaginatedAPISchemasList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/APISchemas"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"APISchemasRequest": {
+				"type": "object",
+				"properties": {
+					"base_url": {
+						"type": "string",
+						"format": "uri",
+						"minLength": 1
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"target_authentication_id": {
+						"type": "integer"
+					},
+					"file": {
+						"type": "string",
+						"format": "binary",
+						"writeOnly": true
+					}
+				},
+				"required": [
+					"base_url",
+					"file",
+					"name"
+				],
+				"additionalProperties": false
+			},
+			"PatchedAPISchemasRequest": {
+				"type": "object",
+				"properties": {
+					"base_url": {
+						"type": "string",
+						"format": "uri",
+						"minLength": 1
+					},
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"target_authentication_id": {
+						"type": "integer"
+					},
+					"file": {
+						"type": "string",
+						"format": "binary",
+						"writeOnly": true
+					}
+				},
+				"additionalProperties": false
+			},
+			"PaginatedTargetAuthenticationsList": {
+				"type": "object",
+				"required": [
+					"count",
+					"results"
+				],
+				"properties": {
+					"count": {
+						"type": "integer",
+						"example": 123
+					},
+					"next": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=400&limit=100"
+					},
+					"previous": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri",
+						"example": "http://api.example.org/accounts/?offset=200&limit=100"
+					},
+					"results": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/TargetAuthentications"
+						}
+					}
+				},
+				"additionalProperties": false
+			},
+			"TargetAuthentications": {
+				"type": "object",
+				"properties": {
+					"id": {
+						"type": "integer",
+						"readOnly": true
+					},
+					"url": {
+						"type": "string"
+					},
+					"type": {
+						"$ref": "#/components/schemas/TypeEnum"
+					},
+					"name": {
+						"type": "string"
+					},
+					"logout_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"logged_in_indicator": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"csrf_token_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"login_form_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"login_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"password_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"realm": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"username_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"enabled": {
+						"type": "boolean"
+					},
+					"is_ajax_spider_enabled": {
+						"type": "boolean"
+					},
+					"additional_scan_domains": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"maxLength": 255
+						}
+					},
+					"additional_cross_domains": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"maxLength": 255
+						},
+						"maxItems": 3
+					},
+					"recorded_login_file": {
+						"type": [
+							"string",
+							"null"
+						],
+						"format": "uri"
+					}
+				},
+				"required": [
+					"id",
+					"type",
+					"url"
+				],
+				"additionalProperties": false
+			},
+			"TypeEnum": {
+				"enum": [
+					"http_header",
+					"session_cookie",
+					"http",
+					"form",
+					"recorded",
+					"unauthenticated",
+					"oauth_client_credentials"
+				],
+				"type": "string",
+				"description": "* `http_header` - HTTP_HEADER\n* `session_cookie` - SESSION_COOKIE\n* `http` - HTTP\n* `form` - FORM\n* `recorded` - RECORDED\n* `unauthenticated` - UNAUTHENTICATED\n* `oauth_client_credentials` - OAUTH_CLIENT_CREDENTIALS"
+			},
+			"TargetAuthenticationGenericJSONFieldRequest": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1
+					},
+					"value": {
+						"type": "string",
+						"minLength": 1
+					}
+				},
+				"required": [
+					"name",
+					"value"
+				],
+				"additionalProperties": false
+			},
+			"TargetAuthenticationsRequest": {
+				"type": "object",
+				"properties": {
+					"url": {
+						"type": "string",
+						"minLength": 1
+					},
+					"type": {
+						"$ref": "#/components/schemas/TypeEnum"
+					},
+					"name": {
+						"type": "string"
+					},
+					"logout_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"logged_in_indicator": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"csrf_token_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"login_form_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"login_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"password_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"realm": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"username_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"enabled": {
+						"type": "boolean"
+					},
+					"is_ajax_spider_enabled": {
+						"type": "boolean"
+					},
+					"additional_scan_domains": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 255
+						}
+					},
+					"additional_cross_domains": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 255
+						},
+						"maxItems": 3
+					},
+					"recorded_login_file": {
+						"type": "string",
+						"format": "binary"
+					},
+					"additional_parameters": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/TargetAuthenticationGenericJSONFieldRequest"
+						},
+						"writeOnly": true
+					},
+					"cookies": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/TargetAuthenticationGenericJSONFieldRequest"
+						},
+						"writeOnly": true
+					},
+					"headers": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/TargetAuthenticationGenericJSONFieldRequest"
+						},
+						"writeOnly": true
+					},
+					"password": {
+						"type": "string",
+						"writeOnly": true,
+						"minLength": 1
+					},
+					"username": {
+						"type": "string",
+						"writeOnly": true,
+						"minLength": 1
+					}
+				},
+				"required": [
+					"type",
+					"url"
+				],
+				"additionalProperties": false
+			},
+			"PatchedTargetAuthenticationsRequest": {
+				"type": "object",
+				"properties": {
+					"url": {
+						"type": "string",
+						"minLength": 1
+					},
+					"type": {
+						"$ref": "#/components/schemas/TypeEnum"
+					},
+					"name": {
+						"type": "string"
+					},
+					"logout_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"logged_in_indicator": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"csrf_token_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"login_form_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"login_url": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"password_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"realm": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"username_field": {
+						"type": [
+							"string",
+							"null"
+						]
+					},
+					"enabled": {
+						"type": "boolean"
+					},
+					"is_ajax_spider_enabled": {
+						"type": "boolean"
+					},
+					"additional_scan_domains": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 255
+						}
+					},
+					"additional_cross_domains": {
+						"type": "array",
+						"items": {
+							"type": "string",
+							"minLength": 1,
+							"maxLength": 255
+						},
+						"maxItems": 3
+					},
+					"recorded_login_file": {
+						"type": "string",
+						"format": "binary"
+					},
+					"additional_parameters": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/TargetAuthenticationGenericJSONFieldRequest"
+						},
+						"writeOnly": true
+					},
+					"cookies": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/TargetAuthenticationGenericJSONFieldRequest"
+						},
+						"writeOnly": true
+					},
+					"headers": {
+						"type": "array",
+						"items": {
+							"$ref": "#/components/schemas/TargetAuthenticationGenericJSONFieldRequest"
+						},
+						"writeOnly": true
+					},
+					"password": {
+						"type": "string",
+						"writeOnly": true,
+						"minLength": 1
+					},
+					"username": {
+						"type": "string",
+						"writeOnly": true,
+						"minLength": 1
+					}
+				},
+				"additionalProperties": false
+			},
+			"TagsRequest": {
+				"type": "object",
+				"properties": {
+					"name": {
+						"type": "string",
+						"minLength": 1,
+						"maxLength": 40
+					}
+				},
+				"required": [
+					"name"
+				],
+				"additionalProperties": false
+			}
+		},
+		"securitySchemes": {
+			"Bearer": {
+				"type": "http",
+				"scheme": "bearer"
+			}
+		},
+		"parameters": {
+			"Limit": {
+				"name": "limit",
+				"required": false,
+				"in": "query",
+				"description": "Number of results to return per page (the default is 25).",
+				"schema": {
+					"type": "integer"
+				}
+			},
+			"Offset": {
+				"name": "offset",
+				"required": false,
+				"in": "query",
+				"description": "The initial index from which to return the results.",
+				"schema": {
+					"type": "integer"
+				}
+			}
+		}
+	},
+	"servers": [
+		{
+			"url": "https://api.intruder.io"
+		}
+	],
+	"security": [
+		{
+			"Bearer": []
+		}
+	],
+	"x-sources": [
+		"https://developers.intruder.io/reference/ai_pentests_list.md",
+		"https://developers.intruder.io/reference/ai_pentests_retrieve.md",
+		"https://developers.intruder.io/reference/ai_pentests_findings_list.md",
+		"https://developers.intruder.io/reference/ai_pentests_release_tests_create.md",
+		"https://developers.intruder.io/reference/ai_pentests_retests_create.md",
+		"https://developers.intruder.io/reference/ai_pentests_runs_list.md",
+		"https://developers.intruder.io/reference/ai_pentests_runs_retrieve.md",
+		"https://developers.intruder.io/reference/ai_pentests_runs_cancel_create.md",
+		"https://developers.intruder.io/reference/attack_surface_services_list.md",
+		"https://developers.intruder.io/reference/health_list-1.md",
+		"https://developers.intruder.io/reference/issues_list-1.md",
+		"https://developers.intruder.io/reference/issues_occurrences_list-1.md",
+		"https://developers.intruder.io/reference/issues_occurrences_snooze_create.md",
+		"https://developers.intruder.io/reference/issues_occurrences_scanner_output_list.md",
+		"https://developers.intruder.io/reference/issues_occurrences_comments_list.md",
+		"https://developers.intruder.io/reference/issues_occurrences_comments_create.md",
+		"https://developers.intruder.io/reference/issues_targets_list.md",
+		"https://developers.intruder.io/reference/licenses_list.md",
+		"https://developers.intruder.io/reference/occurrences_fixed_list.md",
+		"https://developers.intruder.io/reference/scans_list-1.md",
+		"https://developers.intruder.io/reference/scans_create-1.md",
+		"https://developers.intruder.io/reference/scans_retrieve.md",
+		"https://developers.intruder.io/reference/scans_cancel_create.md",
+		"https://developers.intruder.io/reference/scans_schedules_list.md",
+		"https://developers.intruder.io/reference/scans_schedules_create.md",
+		"https://developers.intruder.io/reference/scans_schedules_partial_update.md",
+		"https://developers.intruder.io/reference/scans_schedules_destroy.md",
+		"https://developers.intruder.io/reference/tags_list.md",
+		"https://developers.intruder.io/reference/targets_list-1.md",
+		"https://developers.intruder.io/reference/targets_create-1.md",
+		"https://developers.intruder.io/reference/targets_destroy.md",
+		"https://developers.intruder.io/reference/targets_api_schemas_list.md",
+		"https://developers.intruder.io/reference/targets_api_schemas_create.md",
+		"https://developers.intruder.io/reference/targets_api_schemas_partial_update.md",
+		"https://developers.intruder.io/reference/targets_api_schemas_destroy.md",
+		"https://developers.intruder.io/reference/targets_authentications_list.md",
+		"https://developers.intruder.io/reference/targets_authentications_create.md",
+		"https://developers.intruder.io/reference/targets_authentications_partial_update.md",
+		"https://developers.intruder.io/reference/targets_authentications_destroy.md",
+		"https://developers.intruder.io/reference/targets_tags_create.md",
+		"https://developers.intruder.io/reference/targets_tags_destroy.md",
+		"https://developers.intruder.io/reference/targets_bulk_create.md"
+	]
+}

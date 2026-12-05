@@ -1,0 +1,88 @@
+# Intruder Developer Hub Documentation
+
+> Intruder is a single platform for AI pentesting, attack surface monitoring, cloud security and vulnerability management. Use the API to manage targets, run scans and pull your security issues into your own tools, or connect AI assistants like Claude, ChatGPT, Codex, Antigravity and Cursor to your Intruder account with the Intruder MCP server.
+
+## Guides: Introduction
+- [Intruder Developer Hub](https://developers.intruder.io/docs/welcome.md): Welcome to the Intruder developer hub! 🤓💻💪
+
+## Guides: Intruder API
+- [Overview](https://developers.intruder.io/docs/data-model.md)
+- [Authentication](https://developers.intruder.io/docs/authentication.md): The Intruder API uses OAuth 2.0 bearer token authentication
+  - [Creating an access token](https://developers.intruder.io/docs/creating-an-access-token.md): How to create an access token to get access to the API
+  - [Testing your access token](https://developers.intruder.io/docs/testing-your-access-token.md)
+- [Response codes](https://developers.intruder.io/docs/response-codes.md): What response codes mean and how to deal with them
+- [Rate limiting](https://developers.intruder.io/docs/rate-limiting.md)
+- [Pagination](https://developers.intruder.io/docs/pagination.md)
+- [Date format](https://developers.intruder.io/docs/date-format.md)
+- [Versioning](https://developers.intruder.io/docs/versioning.md)
+- [Target authentications](https://developers.intruder.io/docs/target-authentications.md)
+
+## Guides: Intruder's MCP Server
+- [Overview](https://developers.intruder.io/docs/mcp.md): Let AI assistants and coding agents like Claude, ChatGPT, Codex, Antigravity and Cursor work with your Intruder account in plain English.
+- [MCP Tools](https://developers.intruder.io/docs/mcp-tools.md)
+- [Use Cases](https://developers.intruder.io/docs/use-cases.md)
+
+## API Reference: Intruder API
+- AI Pentests
+  - [Lists AI pentests](https://developers.intruder.io/reference/ai_pentests_list.md): Lists your AI pentests, newest first.
+  - [Retrieves an AI pentest](https://developers.intruder.io/reference/ai_pentests_retrieve.md): Retrieves an AI pentest.
+  - [Lists AI pentest findings](https://developers.intruder.io/reference/ai_pentests_findings_list.md): Lists the findings of an AI pentest, most severe first.
+  - [Starts an AI pentest release test](https://developers.intruder.io/reference/ai_pentests_release_tests_create.md): Starts a release test of an AI pentest, using its existing configuration.
+  - [Starts an AI pentest retest](https://developers.intruder.io/reference/ai_pentests_retests_create.md): Retests open findings of an AI pentest, using its existing configuration.
+  - [Lists AI pentest runs](https://developers.intruder.io/reference/ai_pentests_runs_list.md): Lists the runs of an AI pentest (its full test, retests and release tests), newest first.
+  - [Retrieves an AI pentest run](https://developers.intruder.io/reference/ai_pentests_runs_retrieve.md): Retrieves a run of an AI pentest.
+  - [Cancels an AI pentest run](https://developers.intruder.io/reference/ai_pentests_runs_cancel_create.md): Cancels an in-progress run of an AI pentest. Retests and release tests are cancelled straight away. A full test is `cancellation_pending` until it has stopped.
+- Attack Surface
+  - [Lists network services](https://developers.intruder.io/reference/attack_surface_services_list.md): Lists the network services (open ports) detected on your external targets, ordered by target address, port and protocol. Services are limited to the ports included in your plan. Use `/v1/targets/`…
+- Health
+  - [Health endpoint](https://developers.intruder.io/reference/health_list-1.md): Checks the API is running normally. Returns the user's email if authenticated.
+- Issues
+  - [Lists issues](https://developers.intruder.io/reference/issues_list-1.md): Lists current issues
+  - [Lists occurrences for issue](https://developers.intruder.io/reference/issues_occurrences_list-1.md): Lists occurrences for an issue
+  - [Snooze specific occurrence.](https://developers.intruder.io/reference/issues_occurrences_snooze_create.md): Snooze specific occurrence.
+  - [Lists scanner output for an occurrence of an issue](https://developers.intruder.io/reference/issues_occurrences_scanner_output_list.md): Lists scanner output for an occurrence of an issue
+  - [List comments for an occurrence](https://developers.intruder.io/reference/issues_occurrences_comments_list.md): Lists comments on an occurrence, newest first.
+  - [Add a comment to an occurrence](https://developers.intruder.io/reference/issues_occurrences_comments_create.md): Adds a comment to an occurrence.
+  - [Lists targets for issue](https://developers.intruder.io/reference/issues_targets_list.md): Lists the targets affected by an issue
+- Licenses
+  - [Lists infrastructure and application licenses](https://developers.intruder.io/reference/licenses_list.md): Lists infrastructure and application licenses
+- Occurrences
+  - [Lists fixed occurrences](https://developers.intruder.io/reference/occurrences_fixed_list.md): Lists fixed occurrences. Fixed occurrences are vulnerabilities that have been resolved.
+- Scans
+  - [Lists current scans](https://developers.intruder.io/reference/scans_list-1.md): Lists current scans
+  - [Starts a scan](https://developers.intruder.io/reference/scans_create-1.md): Starts a scan. Optionally specify one or more target addresses and/or tags names in the request body. If no request body is provided, this starts a scan on all targets. You can have a maximum of 500…
+  - [Retrieves scan details](https://developers.intruder.io/reference/scans_retrieve.md): Retrieves scan details
+  - [Cancels a scan](https://developers.intruder.io/reference/scans_cancel_create.md): Cancels a scan
+  - [Lists scans schedules](https://developers.intruder.io/reference/scans_schedules_list.md): Lists scans schedules
+  - [Creates a scan schedule](https://developers.intruder.io/reference/scans_schedules_create.md): Creates a scan schedule
+  - [Updates a scan schedule](https://developers.intruder.io/reference/scans_schedules_partial_update.md): Updates a scan schedule
+  - [Deletes a scan schedule](https://developers.intruder.io/reference/scans_schedules_destroy.md): Deletes a scan schedule
+- Tags
+  - [Lists tags](https://developers.intruder.io/reference/tags_list.md): Lists tags
+- Targets
+  - [Lists targets](https://developers.intruder.io/reference/targets_list-1.md): Lists targets
+  - [Adds a target](https://developers.intruder.io/reference/targets_create-1.md): Adds a target
+  - [Deletes a target](https://developers.intruder.io/reference/targets_destroy.md): Deletes a target
+  - [Lists API schemas for a target](https://developers.intruder.io/reference/targets_api_schemas_list.md): Lists API schemas for a target
+  - [Adds an API schema to a target](https://developers.intruder.io/reference/targets_api_schemas_create.md): Adds an API schema to a target
+  - [Updates an API schema on a target](https://developers.intruder.io/reference/targets_api_schemas_partial_update.md): Updates an API schema on a target
+  - [Deletes an API schemas from a target](https://developers.intruder.io/reference/targets_api_schemas_destroy.md): Deletes an API schemas from a target
+  - [Lists authentications for a target](https://developers.intruder.io/reference/targets_authentications_list.md): Lists authentications for a target
+  - [Adds an authentication to a target](https://developers.intruder.io/reference/targets_authentications_create.md): Adds an authentication to a target
+  - [Updates an authentication on a target](https://developers.intruder.io/reference/targets_authentications_partial_update.md): Updates an authentication on a target
+  - [Deletes an authentication from a target](https://developers.intruder.io/reference/targets_authentications_destroy.md): Deletes an authentication from a target
+  - [Creates a tag for a target](https://developers.intruder.io/reference/targets_tags_create.md): Creates a tag for a target
+  - [Deletes a tag from a target](https://developers.intruder.io/reference/targets_tags_destroy.md): Deletes a tag from a target
+  - [Bulk adds targets](https://developers.intruder.io/reference/targets_bulk_create.md): Bulk adds multiple targets. Supports CIDR ranges
+
+## Changelog
+- [Issue-level snooze removed from the Issues API](https://developers.intruder.io/changelog/issue-level-snooze-removed-from-the-issues-api.md)
+- [AI pentests — Findings by run](https://developers.intruder.io/changelog/ai-pentests-api-findings-by-run.md)
+- [AI pentests — Cancel a run](https://developers.intruder.io/changelog/ai-pentests-api-cancel-a-run.md)
+- [AI pentests — Runs and preflight errors](https://developers.intruder.io/changelog/ai-pentests-api-runs-and-preflight-errors.md)
+- [AI pentests — Start a retest](https://developers.intruder.io/changelog/ai-pentests-api-start-a-retest.md)
+- [AI pentests — Start a release test](https://developers.intruder.io/changelog/ai-pentests-api-start-a-release-test.md)
+- [AI pentests API — List and retrieve AI pentests](https://developers.intruder.io/changelog/ai-pentests.md)
+- [Attack surface services](https://developers.intruder.io/changelog/attack-surface-api-network-services-list.md)
+- [Issues API — Snooze comment on occurrences](https://developers.intruder.io/changelog/issues-api-snooze-comment-on-occurrences.md)
+- [Scans API — Name a scan when starting it](https://developers.intruder.io/changelog/scans-api-name-a-scan-when-starting-it.md)
