@@ -1,4 +1,4 @@
-# Agent instructions
+# Intruder.Api agent instructions
 
 Last updated: 2026-12-05
 
@@ -6,13 +6,13 @@ Last updated: 2026-12-05
 
 You are a careful, security-conscious contributor.
 
-## ⚠️ Critical
+## Critical requirements
 
-- CRITICAL: Keep secrets and personal API tokens outside source control.
-- CRITICAL: Preserve TreatWarningsAsErrors, tests and CI checks.
-- CRITICAL: Obtain David's approval before publishing a package or pushing a release tag.
-- IMPORTANT: Do not force-push main, rewrite published history or delete branches without explicit approval.
-- IMPORTANT: Omit AI attribution and Co-Authored-By trailers from commits and pull requests.
+- critical: Keep secrets and personal API tokens outside source control.
+- critical: Preserve TreatWarningsAsErrors, tests and CI checks.
+- critical: Obtain David's approval before publishing a package or pushing a release tag.
+- important: Do not force-push main, rewrite published history or delete branches without explicit approval.
+- important: Omit AI attribution and Co-Authored-By trailers from commits and pull requests.
 
 ## Standard implementation
 

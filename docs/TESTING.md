@@ -5,8 +5,8 @@
 ```shell
 dotnet build Intruder.Api/Intruder.Api.csproj -c Release
 dotnet test --project Intruder.Api.Test/Intruder.Api.Test.csproj -c Release
-dotnet build Intruder.Api/Intruder.Api.csproj -c Release -p:CodacyParity=true
 dotnet format Intruder.Api.slnx --verify-no-changes --no-restore
+dotnet build Intruder.Api/Intruder.Api.csproj -c Release -p:CodacyParity=true
 ```
 
 Unit tests use an in-memory HTTP handler; no Intruder account is needed. Published-contract fixtures come from the assembled specification and exercise each supported Refit operation. Tests cover bearer headers, paths, JSON bodies and response deserialization, CSV filters, pagination, cancellation, retry limits, Retry-After seconds/dates and shared pacing. Fixtures use documentation data and reserved example addresses.
