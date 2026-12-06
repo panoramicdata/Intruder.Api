@@ -30,6 +30,7 @@ public sealed class IntruderClient : IDisposable
 		ArgumentException.ThrowIfNullOrWhiteSpace(token);
 		ArgumentNullException.ThrowIfNull(options);
 		ArgumentNullException.ThrowIfNull(handler);
+		Transport = handler;
 		_httpClient = new HttpClient(new RetryHandler(options, handler)) { BaseAddress = BaseAddress };
 		_httpClient.DefaultRequestHeaders.Authorization = new AuthenticationHeaderValue("Bearer", token);
 		_httpClient.DefaultRequestHeaders.Accept.Add(new MediaTypeWithQualityHeaderValue("application/json"));
@@ -54,6 +55,8 @@ public sealed class IntruderClient : IDisposable
 
 	/// <summary>Intruder v1 service root.</summary>
 	public static Uri BaseAddress { get; } = new("https://api.intruder.io/v1/");
+
+	internal HttpMessageHandler Transport { get; }
 
 	/// <summary>Health endpoint.</summary>
 	public IHealth Health { get; }

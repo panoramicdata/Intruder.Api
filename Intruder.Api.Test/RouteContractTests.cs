@@ -68,6 +68,20 @@ public sealed class RouteContractTests
 		methodCount.Should().Be(expected.Length);
 	}
 
+	[Fact]
+	public void EveryRefitMethodHasAContractTest()
+	{
+		string[] routes = [.. typeof(IHealth).Assembly.GetTypes()
+			.Where(t => t.IsInterface && t.Namespace == typeof(IHealth).Namespace)
+			.SelectMany(t => t.GetMethods()
+				.Where(m => m.GetCustomAttribute<HttpMethodAttribute>() is not null)
+				.Select(m => t.Name + "." + m.Name))];
+		string[] tested = [.. Contracts()
+			.Select(x => x.GetProperty("interface").GetString() + "." + x.GetProperty("method").GetString())];
+		routes.Except(tested).Should().BeEmpty("each Refit method needs an entry in Fixtures/contracts.json");
+		tested.Should().OnlyHaveUniqueItems("each contract entry must exercise a different method");
+	}
+
 	private static object? Argument(ParameterInfo parameter, JsonElement entry)
 	{
 		if (parameter.ParameterType == typeof(CancellationToken))
