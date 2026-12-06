@@ -1,7 +1,7 @@
 # Intruder.Api
 
 [![CI](https://github.com/panoramicdata/Intruder.Api/actions/workflows/ci.yml/badge.svg)](https://github.com/panoramicdata/Intruder.Api/actions/workflows/ci.yml)
-[![Codacy Badge](https://app.codacy.com/project/badge/Grade/f9f5ca725aaa4fe1a1e0b60a8a89ccbb)](https://app.codacy.com/gh/panoramicdata/Intruder.Api/dashboard)
+[![Codacy Badge](https://app.codacy.com/project/badge/Grade/f9f5ca725aaa4fe1a1e0b60a8a89ccbb)](https://app.codacy.com/gh/panoramicdata/Intruder.Api/dashboard?utm_source=gh&utm_medium=referral&utm_content=&utm_campaign=Badge_grade)
 
 A hand-written Refit 17.1.0 client for [Intruder REST API v1](https://developers.intruder.io), targeting .NET 11.
 
