@@ -11,6 +11,10 @@ dotnet build Intruder.Api/Intruder.Api.csproj -c Release -p:CodacyParity=true
 
 Unit tests use an in-memory HTTP handler; no Intruder account is needed. Published-contract fixtures come from the assembled specification and exercise each supported Refit operation. Tests cover bearer headers, paths, JSON bodies and response deserialization, CSV filters, pagination, cancellation, retry limits, Retry-After seconds/dates and shared pacing. Fixtures use documentation data and reserved example addresses.
 
+`EveryRefitMethodHasAContractTest` fails, naming the method, when a Refit interface method has no entry in `Fixtures/contracts.json`, or when two entries exercise the same method. Add a contract entry with every new endpoint.
+
+The Codacy coverage percentage counts coverable lines only. Models (auto-properties are compiler generated and excluded by `coverage.config`) and Refit interfaces have none, so Codacy lists them as uncovered files without lowering the percentage. Read the `coverage` artifact's cobertura report for uncovered lines.
+
 ## Live integration tests
 
 Live API validation is deferred for the initial implementation pending paid-plan API access. Offline tests validate the published contracts.

@@ -18,6 +18,15 @@ public sealed class ModelTests
 	}
 
 	[Fact]
+	public void BulkResponsesSerializeBackToTheShapeTheyWereReadFrom()
+	{
+		JsonSerializer.Serialize(new BulkTargetResponse { Targets = [] }).Should().Be("[]");
+		JsonSerializer.Serialize(new BulkTargetResponse { Detail = "Targets are being added" })
+			.Should().Be("{\"detail\":\"Targets are being added\"}");
+		JsonSerializer.Serialize(new BulkTargetResponse(), _settings).Should().Be("{\"detail\":\"\"}");
+	}
+
+	[Fact]
 	public void ModelsRetainUnknownStatusAndAdditionalFields()
 	{
 		string json = File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "Fixtures/Models/Scan.json"));
