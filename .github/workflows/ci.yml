@@ -93,6 +93,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     if: startsWith(github.ref, 'refs/tags/')
+    environment: nuget
     permissions:
       id-token: write
     steps:
