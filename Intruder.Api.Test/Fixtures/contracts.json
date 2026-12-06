@@ -1,0 +1,888 @@
+[
+	{
+		"operation": "ai_pentests_list",
+		"interface": "IAiPentests",
+		"method": "ListAsync",
+		"verb": "GET",
+		"path": "/v1/ai-pentests/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": "example",
+					"status": "pending",
+					"url": "example",
+					"application_name": "example",
+					"environment": "production",
+					"created_at": "2026-12-01T03:00:00+00:00",
+					"completed_at": "2026-12-01T03:00:00+00:00",
+					"canceled_at": "2026-12-01T03:00:00+00:00",
+					"retest_status": "in_progress",
+					"release_test_status": "in_progress"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "ai_pentests_retrieve",
+		"interface": "IAiPentests",
+		"method": "GetAsync",
+		"verb": "GET",
+		"path": "/v1/ai-pentests/42/",
+		"request": null,
+		"response": {
+			"id": "example",
+			"status": "pending",
+			"url": "example",
+			"application_name": "example",
+			"environment": "production",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"completed_at": "2026-12-01T03:00:00+00:00",
+			"canceled_at": "2026-12-01T03:00:00+00:00",
+			"retest_status": "in_progress",
+			"release_test_status": "in_progress"
+		},
+		"status": 200
+	},
+	{
+		"operation": "ai_pentests_findings_list",
+		"interface": "IAiPentests",
+		"method": "ListFindingsAsync",
+		"verb": "GET",
+		"path": "/v1/ai-pentests/42/findings/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": "example",
+					"title": "example",
+					"severity": "example",
+					"status": "open",
+					"impact": "example",
+					"likelihood": "example",
+					"overview": "example",
+					"evidence": "example",
+					"technical_details": "example",
+					"remediation": "example",
+					"retest_summary": "example",
+					"location": {
+						"file": "example",
+						"lines": [
+							"example"
+						]
+					},
+					"first_seen_at": "2026-12-01T03:00:00+00:00",
+					"first_seen_in": "example"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "ai_pentests_release_tests_create",
+		"interface": "IAiPentests",
+		"method": "StartReleaseTestAsync",
+		"verb": "POST",
+		"path": "/v1/ai-pentests/42/release-tests/",
+		"request": null,
+		"response": {
+			"id": "example",
+			"type": "full_test",
+			"status": "in_progress",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"preflight_errors": [
+				{
+					"code": "git_clone_failed",
+					"detail": {
+						"repo": "example",
+						"git_urls": [
+							"example"
+						],
+						"url": "example",
+						"reason": "authentication_failed",
+						"vendor": "example",
+						"kind": "form_challenge",
+						"status": 42
+					}
+				}
+			]
+		},
+		"status": 201
+	},
+	{
+		"operation": "ai_pentests_retests_create",
+		"interface": "IAiPentests",
+		"method": "StartRetestAsync",
+		"verb": "POST",
+		"path": "/v1/ai-pentests/42/retests/",
+		"request": {
+			"finding_ids": [
+				"example"
+			]
+		},
+		"response": {
+			"id": "example",
+			"type": "full_test",
+			"status": "in_progress",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"preflight_errors": [
+				{
+					"code": "git_clone_failed",
+					"detail": {
+						"repo": "example",
+						"git_urls": [
+							"example"
+						],
+						"url": "example",
+						"reason": "authentication_failed",
+						"vendor": "example",
+						"kind": "form_challenge",
+						"status": 42
+					}
+				}
+			]
+		},
+		"status": 201
+	},
+	{
+		"operation": "ai_pentests_runs_list",
+		"interface": "IAiPentests",
+		"method": "ListRunsAsync",
+		"verb": "GET",
+		"path": "/v1/ai-pentests/42/runs/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": "example",
+					"type": "full_test",
+					"status": "in_progress",
+					"created_at": "2026-12-01T03:00:00+00:00",
+					"preflight_errors": [
+						{
+							"code": "git_clone_failed",
+							"detail": {
+								"repo": "example",
+								"git_urls": [
+									"example"
+								],
+								"url": "example",
+								"reason": "authentication_failed",
+								"vendor": "example",
+								"kind": "form_challenge",
+								"status": 42
+							}
+						}
+					]
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "ai_pentests_runs_retrieve",
+		"interface": "IAiPentests",
+		"method": "GetRunAsync",
+		"verb": "GET",
+		"path": "/v1/ai-pentests/42/runs/42/",
+		"request": null,
+		"response": {
+			"id": "example",
+			"type": "full_test",
+			"status": "in_progress",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"preflight_errors": [
+				{
+					"code": "git_clone_failed",
+					"detail": {
+						"repo": "example",
+						"git_urls": [
+							"example"
+						],
+						"url": "example",
+						"reason": "authentication_failed",
+						"vendor": "example",
+						"kind": "form_challenge",
+						"status": 42
+					}
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "ai_pentests_runs_cancel_create",
+		"interface": "IAiPentests",
+		"method": "CancelRunAsync",
+		"verb": "POST",
+		"path": "/v1/ai-pentests/42/runs/42/cancel/",
+		"request": null,
+		"response": {
+			"id": "example",
+			"type": "full_test",
+			"status": "in_progress",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"preflight_errors": [
+				{
+					"code": "git_clone_failed",
+					"detail": {
+						"repo": "example",
+						"git_urls": [
+							"example"
+						],
+						"url": "example",
+						"reason": "authentication_failed",
+						"vendor": "example",
+						"kind": "form_challenge",
+						"status": 42
+					}
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "attack_surface_services_list",
+		"interface": "IAttackSurface",
+		"method": "ListServicesAsync",
+		"verb": "GET",
+		"path": "/v1/attack-surface/services/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"target_id": 42,
+					"port": 42,
+					"protocol": "tcp",
+					"name": "example",
+					"product": "example",
+					"version": "example",
+					"extra_info": "example",
+					"http_title": "example",
+					"ssl_cert_expiry_date": "2026-12-01T03:00:00+00:00",
+					"waf_provider": "example",
+					"first_observed_at": "2026-12-01T03:00:00+00:00",
+					"last_observed_at": "2026-12-01T03:00:00+00:00"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "health_list",
+		"interface": "IHealth",
+		"method": "GetAsync",
+		"verb": "GET",
+		"path": "/v1/health/",
+		"request": null,
+		"response": {
+			"status": "All is good!",
+			"authenticated_as": "example"
+		},
+		"status": 200
+	},
+	{
+		"operation": "issues_list",
+		"interface": "IIssues",
+		"method": "ListAsync",
+		"verb": "GET",
+		"path": "/v1/issues/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"severity": "example",
+					"title": "example",
+					"description": "example",
+					"remediation": "example",
+					"occurrences": "example",
+					"exploit_likelihood": "rare",
+					"cvss_score": 7.5,
+					"first_seen_at": "2026-12-01T03:00:00+00:00",
+					"vulnerability_category": "example"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "issues_occurrences_list",
+		"interface": "IIssues",
+		"method": "ListOccurrencesAsync",
+		"verb": "GET",
+		"path": "/v1/issues/42/occurrences/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"target": "example",
+					"display_address": "example",
+					"port": 42,
+					"protocol": "example",
+					"extra_info": {},
+					"age": "example",
+					"snoozed": false,
+					"snooze_reason": "ACCEPT_RISK",
+					"snooze_until": "2026-12-01",
+					"snooze_details": "example",
+					"exploit_likelihood": "rare",
+					"cvss_score": 7.5,
+					"occurrence_id": 42,
+					"first_seen_at": "2026-12-01T03:00:00+00:00",
+					"target_last_scanned_at": "2026-12-01T03:00:00+00:00",
+					"cves": [
+						"example"
+					]
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "issues_occurrences_snooze_create",
+		"interface": "IIssues",
+		"method": "SnoozeOccurrenceAsync",
+		"verb": "POST",
+		"path": "/v1/issues/42/occurrences/42/snooze/",
+		"request": {
+			"details": "example",
+			"duration": 42,
+			"duration_type": "forever",
+			"reason": "ACCEPT_RISK"
+		},
+		"response": {
+			"message": "Occurrence was snoozed."
+		},
+		"status": 200
+	},
+	{
+		"operation": "issues_occurrences_scanner_output_list",
+		"interface": "IIssues",
+		"method": "ListScannerOutputAsync",
+		"verb": "GET",
+		"path": "/v1/issues/42/occurrences/42/scanner_output/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"plugin": {
+						"cve": [
+							"example"
+						],
+						"cvss_base_score": "example",
+						"cvss3_base_score": "example",
+						"name": "example"
+					},
+					"scanner_output": [
+						"example"
+					]
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "issues_occurrences_comments_list",
+		"interface": "IIssues",
+		"method": "ListCommentsAsync",
+		"verb": "GET",
+		"path": "/v1/issues/42/occurrences/42/comments/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"content": "example",
+					"commenter_type": "user",
+					"user": "example",
+					"created_at": "2026-12-01T03:00:00+00:00",
+					"edited_at": "2026-12-01T03:00:00+00:00"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "issues_occurrences_comments_create",
+		"interface": "IIssues",
+		"method": "AddCommentAsync",
+		"verb": "POST",
+		"path": "/v1/issues/42/occurrences/42/comments/",
+		"request": {
+			"content": "example"
+		},
+		"response": {
+			"id": 42,
+			"content": "example",
+			"commenter_type": "user",
+			"user": "example",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"edited_at": "2026-12-01T03:00:00+00:00"
+		},
+		"status": 201
+	},
+	{
+		"operation": "issues_targets_list",
+		"interface": "IIssues",
+		"method": "ListTargetsAsync",
+		"verb": "GET",
+		"path": "/v1/issues/42/targets/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"address": "example",
+					"display_address": "example",
+					"target_type": "external"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "licenses_list",
+		"interface": "ILicenses",
+		"method": "ListAsync",
+		"verb": "GET",
+		"path": "/v1/licenses/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"total_infrastructure_licenses": 42,
+					"available_infrastructure_licenses": 42,
+					"consumed_infrastructure_licenses": 42,
+					"total_application_licenses": 42,
+					"available_application_licenses": 42,
+					"consumed_application_licenses": 42
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "occurrences_fixed_list",
+		"interface": "IIssues",
+		"method": "ListFixedOccurrencesAsync",
+		"verb": "GET",
+		"path": "/v1/occurrences/fixed/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"occurrence_id": 42,
+					"display_address": "example",
+					"affected_host": "example",
+					"affected_port": 42,
+					"cvss_score": 7.5,
+					"description": "example",
+					"due_date": "2026-12-01",
+					"exploit_likelihood": "rare",
+					"extra_info": {},
+					"first_seen_at": "2026-12-01T03:00:00+00:00",
+					"host_state": "example",
+					"remediated_at": "2026-12-01T03:00:00+00:00",
+					"remediation": "example",
+					"severity": "example",
+					"tags": [
+						"example"
+					],
+					"target_last_scanned_at": "2026-12-01T03:00:00+00:00",
+					"title": "example"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "scans_list",
+		"interface": "IScans",
+		"method": "ListAsync",
+		"verb": "GET",
+		"path": "/v1/scans/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"name": "example",
+					"status": "in_progress",
+					"created_at": "2026-12-01T03:00:00+00:00",
+					"scan_type": "assessment_schedule",
+					"schedule_period": "monthly"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "scans_create",
+		"interface": "IScans",
+		"method": "StartAsync",
+		"verb": "POST",
+		"path": "/v1/scans/",
+		"request": {
+			"target_addresses": [
+				"example"
+			],
+			"name": "example",
+			"tag_names": [
+				"example"
+			],
+			"throttled": false,
+			"web_ports_only": false
+		},
+		"response": {
+			"id": 42,
+			"status": "in_progress",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"name": "example",
+			"target_addresses": [
+				"example"
+			],
+			"scan_type": "assessment_schedule",
+			"throttled": false,
+			"web_ports_only": false,
+			"schedule_period": "monthly",
+			"start_time": "2026-12-01T03:00:00+00:00",
+			"completed_time": "2026-12-01T03:00:00+00:00"
+		},
+		"status": 201
+	},
+	{
+		"operation": "scans_retrieve",
+		"interface": "IScans",
+		"method": "GetAsync",
+		"verb": "GET",
+		"path": "/v1/scans/42/",
+		"request": null,
+		"response": {
+			"id": 42,
+			"status": "in_progress",
+			"created_at": "2026-12-01T03:00:00+00:00",
+			"name": "example",
+			"target_addresses": [
+				"example"
+			],
+			"scan_type": "assessment_schedule",
+			"throttled": false,
+			"web_ports_only": false,
+			"schedule_period": "monthly",
+			"start_time": "2026-12-01T03:00:00+00:00",
+			"completed_time": "2026-12-01T03:00:00+00:00"
+		},
+		"status": 200
+	},
+	{
+		"operation": "scans_cancel_create",
+		"interface": "IScans",
+		"method": "CancelAsync",
+		"verb": "POST",
+		"path": "/v1/scans/42/cancel/",
+		"request": null,
+		"response": "example",
+		"status": 200
+	},
+	{
+		"operation": "scans_schedules_list",
+		"interface": "IScanSchedules",
+		"method": "ListAsync",
+		"verb": "GET",
+		"path": "/v1/scans/schedules/",
+		"request": null,
+		"response": {
+			"count": 42,
+			"results": [
+				{
+					"id": 42,
+					"name": "example",
+					"schedule_period": "monthly",
+					"scan_all_targets": false,
+					"first_scan_time": "2026-12-01T03:00:00+00:00",
+					"next_scan_date": "2026-12-01T03:00:00+00:00",
+					"status": "in_progress",
+					"throttled": false,
+					"web_ports_only": false,
+					"latest_scan_id": 42,
+					"latest_scan_status": "in_progress",
+					"last_scan_start_time": "2026-12-01T03:00:00+00:00",
+					"last_scan_end_time": "2026-12-01T03:00:00+00:00",
+					"targets": [
+						42
+					],
+					"target_tags": [
+						"example"
+					],
+					"upload_to_drata": false,
+					"upload_to_vanta": false
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "scans_schedules_create",
+		"interface": "IScanSchedules",
+		"method": "CreateAsync",
+		"verb": "POST",
+		"path": "/v1/scans/schedules/",
+		"request": {
+			"name": "example",
+			"first_scan_time": "2026-12-01T03:00:00+00:00",
+			"scan_frequency": "monthly",
+			"tags": [
+				"example"
+			],
+			"targets": [
+				42
+			],
+			"throttled": false,
+			"web_ports_only": false,
+			"upload_to_drata": false,
+			"upload_to_vanta": false
+		},
+		"response": {
+			"id": 42,
+			"notice": "example"
+		},
+		"status": 201
+	},
+	{
+		"operation": "scans_schedules_partial_update",
+		"interface": "IScanSchedules",
+		"method": "UpdateAsync",
+		"verb": "PATCH",
+		"path": "/v1/scans/schedules/42/",
+		"request": {
+			"name": "example",
+			"first_scan_time": "2026-12-01T03:00:00+00:00",
+			"scan_frequency": "monthly",
+			"tags": [
+				"example"
+			],
+			"targets": [
+				42
+			],
+			"throttled": false,
+			"web_ports_only": false,
+			"upload_to_drata": false,
+			"upload_to_vanta": false
+		},
+		"response": {
+			"notice": "example"
+		},
+		"status": 200
+	},
+	{
+		"operation": "scans_schedules_destroy",
+		"interface": "IScanSchedules",
+		"method": "DeleteAsync",
+		"verb": "DELETE",
+		"path": "/v1/scans/schedules/42/",
+		"request": null,
+		"response": null,
+		"status": 204
+	},
+	{
+		"operation": "tags_list",
+		"interface": "ITags",
+		"method": "ListAsync",
+		"verb": "GET",
+		"path": "/v1/tags/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"name": "example"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "targets_list",
+		"interface": "ITargets",
+		"method": "ListAsync",
+		"verb": "GET",
+		"path": "/v1/targets/",
+		"request": null,
+		"response": {
+			"count": 1,
+			"next": null,
+			"previous": null,
+			"results": [
+				{
+					"id": 42,
+					"address": "example",
+					"display_address": "example",
+					"ip_address": "example",
+					"hostnames": [
+						"example"
+					],
+					"has_api_schemas": false,
+					"has_authentications": false,
+					"last_scanned": "2026-12-01T03:00:00+00:00",
+					"license_type": "infrastructure",
+					"waf_provider": "example",
+					"waf_interference": false,
+					"tags": [
+						"example"
+					],
+					"target_status": "live",
+					"target_type": "external"
+				}
+			]
+		},
+		"status": 200
+	},
+	{
+		"operation": "targets_create",
+		"interface": "ITargets",
+		"method": "AddAsync",
+		"verb": "POST",
+		"path": "/v1/targets/",
+		"request": {
+			"address": "example",
+			"tags": [
+				"example"
+			]
+		},
+		"response": {
+			"id": 42,
+			"address": "example",
+			"display_address": "example",
+			"ip_address": "example",
+			"hostnames": [
+				"example"
+			],
+			"has_api_schemas": false,
+			"has_authentications": false,
+			"last_scanned": "2026-12-01T03:00:00+00:00",
+			"license_type": "infrastructure",
+			"waf_provider": "example",
+			"waf_interference": false,
+			"tags": [
+				"example"
+			],
+			"target_status": "live",
+			"target_type": "external"
+		},
+		"status": 201
+	},
+	{
+		"operation": "targets_destroy",
+		"interface": "ITargets",
+		"method": "DeleteAsync",
+		"verb": "DELETE",
+		"path": "/v1/targets/42/",
+		"request": null,
+		"response": null,
+		"status": 204
+	},
+	{
+		"operation": "targets_tags_create",
+		"interface": "ITargets",
+		"method": "AddTagAsync",
+		"verb": "POST",
+		"path": "/v1/targets/42/tags/",
+		"request": {
+			"name": "example"
+		},
+		"response": {
+			"name": "example"
+		},
+		"status": 200
+	},
+	{
+		"operation": "targets_tags_destroy",
+		"interface": "ITargets",
+		"method": "DeleteTagAsync",
+		"verb": "DELETE",
+		"path": "/v1/targets/42/tags/42/",
+		"request": null,
+		"response": null,
+		"status": 204
+	},
+	{
+		"operation": "targets_bulk_create",
+		"interface": "ITargets",
+		"method": "AddBulkAsync",
+		"verb": "POST",
+		"path": "/v1/targets/bulk/",
+		"request": {
+			"addresses": [
+				"192.0.2.0/30",
+				"host.example.invalid"
+			]
+		},
+		"response": [
+			{
+				"id": 42,
+				"address": "example",
+				"display_address": "example",
+				"ip_address": "example",
+				"hostnames": [
+					"example"
+				],
+				"has_api_schemas": false,
+				"has_authentications": false,
+				"last_scanned": "2026-12-01T03:00:00+00:00",
+				"license_type": "infrastructure",
+				"waf_provider": "example",
+				"waf_interference": false,
+				"tags": [
+					"example"
+				],
+				"target_status": "live",
+				"target_type": "external"
+			}
+		],
+		"status": 201
+	}
+]

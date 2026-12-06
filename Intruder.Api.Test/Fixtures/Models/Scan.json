@@ -1,0 +1,15 @@
+{
+	"id": 42,
+	"status": "in_progress",
+	"created_at": "2026-12-01T03:00:00Z",
+	"name": "example",
+	"target_addresses": [
+		"example"
+	],
+	"scan_type": "assessment_schedule",
+	"throttled": false,
+	"web_ports_only": false,
+	"schedule_period": "monthly",
+	"start_time": "2026-12-01T03:00:00Z",
+	"completed_time": "2026-12-01T03:00:00Z"
+}
