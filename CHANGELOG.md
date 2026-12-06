@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.0.8
 
 - Initial .NET 11 Refit client for Intruder REST API v1.
 - Targets, licenses, scans and schedules, issues and occurrences, tags, network services and AI pentests.

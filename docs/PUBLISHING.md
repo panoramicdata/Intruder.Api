@@ -1,6 +1,6 @@
 # Publishing
 
-Publication is deferred until David approves. This task creates no release tag and publishes no package.
+The `publish` job runs in the GitHub `nuget` environment, so each release waits for David's approval and matches the Trusted Publishing policy's environment.
 
 ## Before the first release
 
